@@ -1,0 +1,121 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.mark {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 16px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+/* In the header the tagline breaks onto two lines: "College of Agriculture / & Horticulture". */
+.header .amp {
+  display: block;
+}
+
+.header {
+  color: var(--green);
+}
+
+.footer {
+  align-items: flex-start;
+  gap: 17px;
+  color: var(--white);
+}
+
+.footer .mark {
+  width: 100px;
+  height: 100px;
+}
+
+.footer .name {
+  font-size: 36px;
+}
+
+.footer .text {
+  gap: 10px;
+}
+
+.affiliation {
+  font-size: 16px;
+  line-height: 20px;
+  white-space: normal;
+  max-width: 340px;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    gap: 13px;
+  }
+
+  .footer .mark {
+    width: 80px;
+    height: 80px;
+  }
+
+  .footer .name {
+    font-size: 23px;
+  }
+
+  .footer .tagline {
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  .footer .amp {
+    display: inline;
+  }
+
+  .affiliation {
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .footer .text {
+    white-space: normal;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .header .mark {
+    width: 64px;
+    height: 64px;
+  }
+
+  .header .name {
+    font-size: 19px;
+  }
+
+  .header .tagline {
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .footer .name {
+    font-size: 20px;
+  }
+}

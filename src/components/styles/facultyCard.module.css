@@ -1,0 +1,63 @@
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 60px 20px;
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 305px;
+  margin: 0;
+}
+
+.photo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 360px;
+  padding-top: 55px;
+  border-radius: 20px;
+  background: var(--green-tint);
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .grid {
+    gap: 32px 16px;
+  }
+
+  .card {
+    width: calc(50% - 8px);
+    gap: 12px;
+  }
+
+  .photo {
+    height: auto;
+    aspect-ratio: 305 / 360;
+    padding-top: 15%;
+  }
+
+  .caption {
+    gap: 4px;
+    font-size: 13px;
+  }
+}

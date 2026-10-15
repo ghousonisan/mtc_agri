@@ -1,0 +1,58 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.center {
+  align-items: center;
+  text-align: center;
+}
+
+.left {
+  align-items: flex-start;
+  text-align: left;
+  gap: 20px;
+}
+
+.eyebrow {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--black);
+}
+
+.subtitle {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--black);
+}
+
+.light .eyebrow {
+  color: var(--yellow);
+}
+
+.light .title,
+.light .subtitle {
+  color: var(--white);
+}
+
+@media (max-width: 768px) {
+  .heading {
+    gap: 12px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+}

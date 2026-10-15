@@ -1,0 +1,49 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  padding-block: 80px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--yellow);
+}
+
+.lead {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.areas {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+@media (max-width: 768px) {
+  .content {
+    gap: 56px;
+    padding-block: 40px;
+  }
+
+  .areas {
+    gap: 32px;
+  }
+
+  .eyebrow {
+    font-size: 18px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,206 @@
+/* Layout primitives shared by the inner pages. */
+.page {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 80px;
+  overflow-x: clip;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding-block: 80px;
+}
+
+/* A column of titled groups (e.g. faculty by department). */
+.groups {
+  gap: 120px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  text-align: center;
+}
+
+.tinted {
+  background: var(--green-tint);
+}
+
+.split {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.splitReverse {
+  flex-direction: row-reverse;
+}
+
+.splitImg {
+  flex: 0 0 auto;
+  object-fit: cover;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.h2 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.h2Green {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--green);
+}
+
+.h3 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.bodySm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.bullets {
+  margin: 0;
+  padding-left: 30px;
+}
+
+.bullets li + li {
+  margin-top: 4px;
+}
+
+.yellow {
+  color: var(--yellow);
+}
+
+.green {
+  color: var(--green);
+}
+
+.card {
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.08);
+}
+
+.grid2,
+.grid3,
+.grid4 {
+  display: grid;
+  gap: 40px;
+  width: 100%;
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .split,
+  .splitReverse {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .splitImg {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 520px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding-bottom: 40px;
+  }
+
+  .section {
+    gap: 24px;
+    padding-block: 40px;
+  }
+
+  .groups {
+    gap: 60px;
+  }
+
+  .group {
+    gap: 24px;
+  }
+
+  .h2,
+  .h2Green {
+    font-size: 24px;
+  }
+
+  .h3 {
+    font-size: 20px;
+  }
+
+  .eyebrow {
+    font-size: 18px;
+  }
+
+  .body {
+    gap: 20px;
+    font-size: 16px;
+  }
+
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}

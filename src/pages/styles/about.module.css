@@ -1,0 +1,167 @@
+.overviewImg {
+  width: 500px;
+  height: 620px;
+  object-position: left;
+  border: 1px solid #eee;
+  border-radius: 20px;
+}
+
+.visionImg {
+  width: 600px;
+  height: 580px;
+  border-radius: 40px;
+}
+
+.visionText {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mission {
+  gap: 0;
+}
+
+.values {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.valuesLead {
+  font-size: 20px;
+  color: var(--green);
+  text-align: center;
+}
+
+.valueList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value {
+  padding: 12px 80px;
+  border-radius: 100px;
+  background: #f8f8f8;
+  font-size: 20px;
+  color: var(--green);
+}
+
+.leaders {
+  gap: 80px;
+  font-feature-settings: 'dlig' 1;
+}
+
+.leadersHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: -20px;
+  text-align: center;
+}
+
+.leadersTitle {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.leadersLead {
+  max-width: 1080px;
+  font-size: 20px;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.leader {
+  gap: 60px;
+  width: 100%;
+}
+
+.leaderText {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.leaderHeading {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.leaderImg {
+  width: 620px;
+  height: 620px;
+  border-radius: 80px;
+  background: var(--green-tint);
+}
+
+@media (max-width: 1240px) {
+  .leaderImg,
+  .visionImg {
+    width: 45%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .overviewImg {
+    width: 40%;
+    height: auto;
+    aspect-ratio: 500 / 620;
+  }
+}
+
+@media (max-width: 1024px) {
+  .leaderImg {
+    order: -1;
+    aspect-ratio: 1 !important;
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .value {
+    padding: 10px 32px;
+    font-size: 16px;
+  }
+
+  .valuesLead,
+  .leadersLead,
+  .leaderText {
+    font-size: 16px;
+  }
+
+  .leaders {
+    gap: 40px;
+  }
+
+  .leadersTitle,
+  .leaderHeading {
+    font-size: 24px;
+  }
+
+  .leaderText {
+    gap: 16px;
+  }
+
+  .leaderImg {
+    border-radius: 40px;
+  }
+
+  .visionText {
+    gap: 32px;
+  }
+}

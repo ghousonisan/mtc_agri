@@ -1,0 +1,92 @@
+/* Pages without a photo hero: centred title, lead copy and content. */
+.slate {
+  background: #f8fafc;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  font-feature-settings: 'dlig' 1;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lead {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.justified {
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* Three photos with the middle one centred; the outer two bleed off the edges. */
+.strip {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  width: 100%;
+  overflow: hidden;
+  margin-top: -20px;
+}
+
+.strip img {
+  flex: 0 0 680px;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.ctaGap {
+  height: 80px;
+}
+
+@media (max-width: 768px) {
+  .inner {
+    gap: 32px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .lead,
+  .justified {
+    font-size: 16px;
+  }
+
+  .justified {
+    text-align: left;
+  }
+
+  .strip {
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .strip img {
+    flex-basis: 85%;
+    height: 240px;
+  }
+
+  .ctaGap {
+    height: 40px;
+  }
+}

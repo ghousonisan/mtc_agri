@@ -1,0 +1,715 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  padding-bottom: 100px;
+  overflow-x: clip;
+}
+
+.container {
+  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.highlight {
+  color: var(--yellow);
+}
+
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ---------- Hero ---------- */
+.heroWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  margin-bottom: -110px;
+  overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: heroZoom 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.heroTitle,
+.heroLead,
+.heroContent .btnRow {
+  animation: heroRise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.heroLead {
+  animation-delay: 0.15s;
+}
+
+.heroContent .btnRow {
+  animation-delay: 0.3s;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, #000);
+}
+
+.heroContent {
+  position: absolute;
+  left: var(--gutter);
+  top: 254px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  width: min(670px, calc(100% - 2 * var(--gutter)));
+  color: var(--white);
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.heroTitle {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.heroLead {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: min(1060px, calc(100% - 2 * var(--gutter)));
+  padding: 24px 50px;
+  border-radius: 20px;
+  background: var(--green);
+  color: var(--white);
+}
+
+.statGroup {
+  display: contents;
+}
+
+.statDivider {
+  align-self: center;
+  width: 72px;
+  height: 1px;
+  margin-inline: -36px;
+  transform: rotate(90deg);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.stat > img {
+  width: 60px;
+  height: 60px;
+}
+
+.statText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 600;
+}
+
+.statValue {
+  margin-bottom: -4px;
+  font-size: 40px;
+}
+
+.statLabel {
+  font-size: 16px;
+}
+
+/* ---------- About ---------- */
+.about {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.aboutImg {
+  flex: 0 0 500px;
+  width: 500px;
+  height: 620px;
+  object-fit: cover;
+  border: 1px solid #eee;
+  border-radius: 20px;
+}
+
+.aboutBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  flex: 1;
+}
+
+.aboutCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: -12px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* ---------- Programs ---------- */
+.programs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  width: 100%;
+}
+
+.programCard {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.08);
+}
+
+.programImg {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.programBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.programText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-feature-settings: 'dlig' 1;
+}
+
+.programEyebrow {
+  font-weight: 600;
+  color: var(--green);
+}
+
+.programTitle {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ---------- Why choose ---------- */
+.why {
+  position: relative;
+  width: 100%;
+  min-height: 720px;
+  background: var(--green);
+  overflow: hidden;
+}
+
+.whyPattern {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 720px;
+  height: 720px;
+  object-fit: cover;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.whyInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  min-height: 720px;
+  margin-inline: auto;
+  padding-block: 80px;
+}
+
+.whyContent {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  width: 620px;
+  max-width: 100%;
+}
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reason {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.reasonIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: rgba(235, 242, 235, 0.2);
+}
+
+.whyImg {
+  flex: 0 0 620px;
+  width: 620px;
+  height: 560px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Campus life ---------- */
+.campus {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  width: 100%;
+}
+
+.campusCard {
+  position: relative;
+  height: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.campusCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.campusCard:hover img {
+  transform: scale(1.04);
+}
+
+.campusCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 60%, #000);
+}
+
+.campusCard span {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ---------- Gallery ---------- */
+/* Each image keeps its Figma share of a 1280px row (20px gaps) at any container width. */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+}
+
+.galleryImg {
+  flex: 1 1 auto;
+  width: calc((var(--w) + 20) / 1300 * (100% + 20px) - 20px - 1px);
+  height: var(--h);
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ---------- Reviews ---------- */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  width: 100%;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 350px;
+  margin: 0;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.reviewTop {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quoteMark {
+  width: 60px;
+  height: 40px;
+  transform: rotate(180deg);
+}
+
+.reviewTop blockquote {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.reviewFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reviewLine {
+  width: 250px;
+  max-width: 100%;
+  height: 1px;
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.reviewer img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.reviewer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reviewerName {
+  font-weight: 600;
+  color: var(--yellow);
+}
+
+.reviewerProgram {
+  color: var(--green);
+}
+
+/* ---------- FAQ ---------- */
+.faqs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(704px, 100%);
+}
+
+.faqItem {
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  background: var(--gray-50);
+  overflow: hidden;
+  font-feature-settings: 'dlig' 1;
+}
+
+.faqHeading {
+  font-size: 16px;
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 72px;
+  padding: 16px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: left;
+  color: var(--gray-900);
+}
+
+.faqIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: rgba(46, 125, 50, 0.1);
+  transition: background-color 0.2s;
+}
+
+.faqOpen .faqIcon {
+  background: var(--green);
+}
+
+/* The open glyph is drawn as a corner; rotating it 45° turns it into an up-chevron as in Figma. */
+.faqIconOpen {
+  width: 28.28px;
+  height: 28.28px;
+  transform: translate(3px, 3px) rotate(45deg);
+}
+
+.faqAnswer {
+  padding: 0 24px 24px;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--gray-600);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1240px) {
+  .whyImg {
+    flex-basis: 45%;
+    width: 45%;
+  }
+
+  .aboutImg {
+    flex-basis: 40%;
+    width: 40%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .about {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .aboutImg {
+    width: 100%;
+    flex-basis: auto;
+    height: 480px;
+  }
+
+  .whyInner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .whyContent {
+    width: 100%;
+  }
+
+  .whyImg {
+    width: 100%;
+    flex-basis: auto;
+    height: 440px;
+  }
+
+  .campus,
+  .reviews {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 768px) {
+  .page {
+    gap: 40px;
+    padding-bottom: 40px;
+  }
+
+  .heroContent {
+    top: auto;
+    bottom: 150px;
+    gap: 32px;
+  }
+
+  .heroText {
+    gap: 20px;
+  }
+
+  .heroTitle {
+    font-size: 28px;
+  }
+
+  .heroLead {
+    font-size: 16px;
+  }
+
+  .stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+    padding: 24px 20px;
+  }
+
+  .statDivider {
+    display: none;
+  }
+
+  .stat {
+    flex-direction: row;
+    width: 235px;
+    text-align: left;
+  }
+
+  .statText {
+    align-items: flex-start;
+  }
+
+  .aboutImg {
+    height: 425px;
+  }
+
+  .aboutCopy {
+    font-size: 16px;
+    gap: 24px;
+  }
+
+  .programs,
+  .campus,
+  .reviews {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .programTitle {
+    font-size: 20px;
+  }
+
+  .why,
+  .whyInner {
+    min-height: 0;
+  }
+
+  .whyInner {
+    padding-block: 40px;
+  }
+
+  .whyContent {
+    gap: 40px;
+  }
+
+  .whyPattern {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .reasons {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .reason {
+    font-size: 16px;
+  }
+
+  .whyImg {
+    height: 300px;
+  }
+
+  .campusCard {
+    height: 250px;
+  }
+
+  .gallery {
+    gap: 12px;
+  }
+
+  .galleryImg {
+    order: var(--mo);
+    width: calc((var(--mw) + 12) / 355 * (100% + 12px) - 12px - 1px);
+    height: var(--mh);
+  }
+
+
+  .faqQuestion {
+    padding: 16px;
+  }
+
+  .faqAnswer {
+    padding: 0 16px 20px;
+  }
+}
+
+/* Entrance on page load: photo settles in, then the text rises in sequence. */
+@keyframes heroZoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

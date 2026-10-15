@@ -1,0 +1,64 @@
+.lead {
+  max-width: 900px;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+/* Photo card with the caption on a bottom gradient. */
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 420px;
+  padding: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.card:hover img {
+  transform: scale(1.04);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, #000);
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--white);
+}
+
+.text h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.text p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .card {
+    height: 340px;
+  }
+
+  .text p {
+    font-size: 14px;
+  }
+}
