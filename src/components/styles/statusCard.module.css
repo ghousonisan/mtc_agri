@@ -1,0 +1,103 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* 343px white card: 60px to the artwork, 24px gaps, 296px button 20px from the bottom. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(343px, 100%);
+  padding: 60px 23.5px 20px;
+  border-radius: 20px;
+  background: var(--white);
+  animation: statusPop 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: #f5f5f5;
+}
+
+.close:hover {
+  background: #e8e8e8;
+}
+
+/* The confetti ring is drawn sideways in Figma and turned 90° into place around the 144px icon. */
+.art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 238px;
+  height: 230px;
+}
+
+.confetti {
+  position: absolute;
+  width: 230px;
+  height: 238px;
+  transform: rotate(90deg);
+}
+
+.icon {
+  position: relative;
+  width: 144px;
+  height: 144px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+}
+
+.action {
+  width: 100%;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.action:hover {
+  background: #276b2b;
+}
+
+@keyframes statusPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

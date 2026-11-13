@@ -1,43 +1,62 @@
+/* Solid green bar with the logo, then the link columns over the campus photo tinted green. */
 .footer {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  padding: 40px var(--gutter);
-  background: var(--green);
   color: var(--white);
 }
 
-.top {
+.bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 40px;
-}
-
-.brand {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  gap: 20px 40px;
+  min-height: 148px;
+  padding: 20px var(--gutter);
+  background: var(--green);
 }
 
 .blurb {
   max-width: 402px;
   padding: 10px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
+  line-height: 1.5rem;
 }
 
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px var(--gutter);
+  background:
+    linear-gradient(rgba(46, 125, 50, 0.45), rgba(46, 125, 50, 0.45)),
+    /* green tint */
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    /* black overlay */
+    url('/images/footer-bg.webp') center / cover no-repeat;
+  /* photo */
+
+}
+
+/* Columns share the row; their gaps grow equally, so the last column ends at the right edge. */
 .columns {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 60px;
+  justify-content: space-between;
+  gap: 32px 40px;
 }
 
-.quickLinks {
+.column {
   display: flex;
-  align-items: flex-end;
-  gap: 20px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.heading {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
 }
 
 .list {
@@ -48,17 +67,12 @@
   list-style: none;
 }
 
-.heading {
-  padding: 10px 0;
-  font-size: 16px;
-  font-weight: 700;
-}
-
 .link {
   display: inline-block;
-  padding: 10px;
-  font-size: 16px;
+  padding: 8px 0;
+  font-size: 1rem;
   font-weight: 500;
+  line-height: 1.5rem;
   white-space: nowrap;
 }
 
@@ -77,11 +91,35 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  margin-top: 8px;
 }
 
 .copyright {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
+  line-height: 1.5rem;
+}
+
+.legalBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Not in the design, but the legal pages need to stay reachable. */
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.legal a:hover {
+  text-decoration: underline;
 }
 
 .socials {
@@ -107,11 +145,64 @@
 }
 
 @media (max-width: 768px) {
+  /* Mobile frame (Figma "Frame 2124"): one solid green column, 40px top and bottom, 20px between
+     the logo block, the link groups, the divider, the copyright and the socials. */
+  .footer {
+    background: var(--green);
+  }
+
+  .bar {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    padding-block: 40px 0;
+    gap: 20px;
+  }
+
+  .blurb {
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: normal;
+  }
+
+  .body {
+    gap: 20px;
+    padding-block: 20px 40px;
+    background: none;
+  }
+
+  /* Groups stack 12px apart; each heading sits directly above its links. */
   .columns {
-    gap: 32px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .column {
+    gap: 0;
+  }
+
+  .heading {
+    padding-block: 10px;
+    line-height: normal;
+  }
+
+  /* Links are inset 10px with 10px of padding all round, as in the design. */
+  .link {
+    padding: 10px;
+    line-height: normal;
+    white-space: normal;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 0;
   }
 
   .copyright {
-    font-size: 14px;
+    font-size: 0.875rem;
+    line-height: normal;
   }
 }

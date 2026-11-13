@@ -7,7 +7,7 @@ import p from './styles/page.module.css'
 export default function Faculty() {
   return (
     <div className={p.page}>
-      <PageHero
+      <PageHero mobileImage="/images/mobile/faculty-hero.webp" textWidth={740}
         image="/images/faculty/hero.webp"
         title="Meet Our"
         highlight="Expert Faculty"

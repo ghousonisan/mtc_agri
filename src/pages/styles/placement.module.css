@@ -1,5 +1,5 @@
 .sections {
-  gap: 100px;
+  gap: 80px;
 }
 
 .section {
@@ -34,18 +34,24 @@
 .text {
   position: absolute;
   left: 20px;
-  bottom: 20px;
+  top: 24px;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 16px;
   max-width: calc(100% - 320px);
   font-size: 20px;
-  line-height: 1.2;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+/* Every line in the frame is trimmed to its cap height. */
+.text > *,
+.text p {
+  text-box: trim-both cap alphabetic;
 }
 
 .name {
-  margin-bottom: 4px;
   font-size: 24px;
   font-weight: 700;
 }
@@ -56,10 +62,11 @@
 
 .photo {
   position: absolute;
-  right: 10px;
+  right: var(--r, 10px);
   bottom: 0;
-  width: 300px;
-  height: 300px;
+  width: var(--w, 300px);
+  height: var(--h, 300px);
+  max-width: none;
   object-fit: cover;
   object-position: top center;
   border-bottom-right-radius: 20px;
@@ -71,9 +78,15 @@
   }
 }
 
+/* Phones stack each card: the portrait on top, the tinted details panel below it. */
 @media (max-width: 768px) {
   .sections {
-    gap: 56px;
+    gap: 80px;
+    padding-block: 20px;
+  }
+
+  .section {
+    gap: 20px;
   }
 
   .grid {
@@ -81,28 +94,34 @@
   }
 
   .card {
-    height: 220px;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    height: auto;
   }
 
   .panel {
-    height: 130px;
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 125px;
+    padding: 24px 20px;
   }
 
   .text {
-    left: 16px;
-    bottom: 14px;
-    gap: 4px;
-    max-width: calc(100% - 172px);
-    font-size: 14px;
+    position: static;
+    max-width: 100%;
+    gap: 16px;
   }
 
   .name {
-    font-size: 17px;
+    margin-bottom: 0;
   }
 
   .photo {
-    right: 0;
-    width: 150px;
-    height: 210px;
+    position: static;
+    width: 311px;
+    height: 300px;
+    border-radius: 0;
   }
 }

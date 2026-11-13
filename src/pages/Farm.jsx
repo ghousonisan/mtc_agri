@@ -40,7 +40,7 @@ const UNITS = [
   {
     title: 'Integrated Farming System (IFS)',
     image: img('ifs'),
-    text: ['The college farm hosts a Wetland-Based Integrated Farming System (IFS) model unit on 0.5 acres, showcasing sustainable and resource-efficient farming practices. A unique feature of this model is a 4 ft x 4 ft poultry shed built directly above a fish pond, allowing for seamless integration of poultry and fish farming. The shed accommodates 20 poultry birds, and their droppings are used as a natural supplement to feed the fish fingerlings. This efficient system not only reduces input costs but also enhances nutrient cycling, offering students valuable insight into sustainable farming models suitable for small and marginal farmers.'],
+    text: ['The college farm hosts a Wetland-Based Integrated Farming System (IFS) model unit on 0.5 acres, showcasing sustainable and resource-efficient farming practices. A unique feature of this model is a 4 ft x 4 ft poultry shed built directly above a fish pond, allowing for seamless integration of poultry and fish farming. The shed accommodates 20poultry birds, and their droppings are used as a natural supplement to feed the fish fingerlings. This efficient system not only reduces input costs but also enhances nutrient cycling, offering students valuable insight into sustainable farming models suitable for small and marginal farmers.'],
   },
   {
     title: 'Dairy and Poultry Unit',
@@ -70,7 +70,7 @@ const UNITS = [
 export default function Farm() {
   return (
     <div className={p.page}>
-      <PageHero
+      <PageHero mobileImage="/images/mobile/farm-hero.webp" textWidth={790}
         image="/images/farm/hero.webp"
         title="College"
         highlight="Farm"

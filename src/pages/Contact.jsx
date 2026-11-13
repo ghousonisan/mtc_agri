@@ -1,27 +1,49 @@
+import { useCallback, useRef, useState } from 'react'
 import PageHero from '../components/PageHero'
 import CtaBanner from '../components/CtaBanner'
 import Button from '../components/Button'
-import { CONTACT, mailtoHref } from '../data/contact'
+import StatusCard from '../components/StatusCard'
+import PhoneInput from '../components/PhoneInput'
+import EmailInput from '../components/EmailInput'
+import useFormValid from '../hooks/useFormValid'
+import { CONTACT, submitForm } from '../data/contact'
 import p from './styles/page.module.css'
 import styles from './styles/contact.module.css'
 
-function handleSubmit(e) {
-  e.preventDefault()
-  const data = Object.fromEntries(new FormData(e.currentTarget))
-  window.location.href = mailtoHref(`Enquiry from ${data.Name}`, data)
-}
-
 export default function Contact() {
+  const [status, setStatus] = useState(null) // null, then 'success' | 'failed' after submitting
+  const [sending, setSending] = useState(false)
+  const formRef = useRef(null)
+  const formValid = useFormValid(formRef) // Name, Email and Phone; the message is optional
+  const closeStatus = useCallback(() => setStatus(null), [])
+
+  // A sent enquiry clears the form; a failed one keeps what was typed for Try Again.
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    const data = Object.fromEntries(new FormData(e.currentTarget))
+    setSending(true)
+    try {
+      await submitForm(`Enquiry from ${data.Name}`, data)
+      formRef.current?.reset()
+      setStatus('success')
+    } catch (err) {
+      console.error('Enquiry form failed to send:', err)
+      setStatus('failed')
+    } finally {
+      setSending(false)
+    }
+  }
+
   return (
     <div className={p.page}>
-      <PageHero
+      <PageHero mobileImage="/images/mobile/contact-hero.webp" textWidth={740}
         image="/images/contact/hero.webp"
         title="Let's Connect with"
         highlight="Mother Terasa College of Agriculture"
         subtitle="Connect with our admissions team for course information, campus visits, scholarships, and application guidance. We're here to help you take the next step towards a successful career in agriculture."
       >
-        <Button href={`tel:${CONTACT.phones[0].replace(/\s/g, '')}`} variant="glass" iconLeft="/icons/phone.svg">Contact for Admissions</Button>
-        <Button href="#enquiry" iconRight="/icons/arrow-right-white.svg">Enquire Now</Button>
+        {/* <Button href={`tel:${CONTACT.phones[0].replace(/\s/g, '')}`} variant="glass" iconLeft="/icons/phone.svg">Contact for Admissions</Button>
+        <Button href="#enquiry" iconRight="/icons/arrow-right-white.svg">Enquire Now</Button> */}
       </PageHero>
 
       <section className={`container ${p.section}`}>
@@ -54,29 +76,39 @@ export default function Contact() {
             </div>
           </div>
 
-          <form id="enquiry" className={styles.form} onSubmit={handleSubmit} data-reveal="right">
+          <form id="enquiry" ref={formRef} className={styles.form} onSubmit={handleSubmit} data-reveal="right">
             <label>
               Enter your Name*
               <input name="Name" required placeholder="Your Name" autoComplete="name" />
             </label>
             <label>
               Enter your Email*
-              <input name="Email" type="email" required placeholder="Your Email" autoComplete="email" />
+              <EmailInput name="Email" required placeholder="Your Email" />
             </label>
             <label>
               Enter your Phone Number*
-              <input name="Phone" type="tel" required placeholder="Phone Number" autoComplete="tel" pattern="[0-9+\s-]{10,15}" />
+              <PhoneInput name="Phone" required placeholder="Phone Number" />
             </label>
             <label>
               Enter your Message
               <textarea name="Message" rows="4" placeholder="Your Message" />
             </label>
-            <Button type="submit" iconLeft="/icons/send.svg" className={styles.submit}>Send Message</Button>
+            <Button
+              type="submit"
+              iconLeft="/icons/send.svg"
+              className={styles.submit}
+              disabled={!formValid || sending}
+              title={formValid ? undefined : 'Fill in your name, email and phone number to send'}
+            >
+              {sending ? 'Sending…' : 'Send Message'}
+            </Button>
           </form>
         </div>
       </section>
 
       <CtaBanner />
+
+      {status && <StatusCard status={status} onAction={closeStatus} onClose={closeStatus} />}
     </div>
   )
 }

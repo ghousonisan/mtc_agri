@@ -1,57 +1,69 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApplyContext } from '../context/apply'
-import { mailtoHref } from '../data/contact'
+import { submitForm } from '../data/contact'
+import StatusCard from './StatusCard'
+import PhoneInput from './PhoneInput'
+import EmailInput from './EmailInput'
+import useFormValid from '../hooks/useFormValid'
+import useScrollLock from '../hooks/useScrollLock'
 import styles from './styles/applyModal.module.css'
 
 const PROGRAMS = ['Agriculture', 'Horticulture']
 
 function ApplyForm({ onClose }) {
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState(null) // null while filling in, then 'success' | 'failed'
+  const [sending, setSending] = useState(false)
   const dialogRef = useRef(null)
+  const formRef = useRef(null)
+  const formValid = useFormValid(formRef)
+  useScrollLock()
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     dialogRef.current?.querySelector('input')?.focus()
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
     }
   }, [onClose])
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    const data = Object.fromEntries(new FormData(e.currentTarget))
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form))
     delete data.consent
     data.Mobile = `${data.Code} ${data.Mobile}`
     delete data.Code
-    window.location.href = mailtoHref(`Admission application 2026 - ${data.Name}`, data)
-    setSent(true)
+    setSending(true)
+    try {
+      await submitForm(`Admission application 2026 - ${data.Name}`, data)
+      form.reset()
+      setStatus('success')
+    } catch (err) {
+      console.error('Application form failed to send:', err)
+      setStatus('failed')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
-    <div className={styles.overlay} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="apply-title" ref={dialogRef}>
-        <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
-          <img src="/icons/close.svg" alt="" width="24" height="24" />
-        </button>
+    <>
+      {/* The form stays mounted (just hidden) under the result card, so "Try Again" keeps what was typed. */}
+      <div className={styles.overlay} style={status ? { display: 'none' } : undefined} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+        <div className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="apply-title" ref={dialogRef}>
+          <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
+            <img src="/icons/close.svg" alt="" width="24" height="24" />
+          </button>
 
-        <div className={styles.head}>
-          <h2 id="apply-title">Admissions Open 2026</h2>
-          <p>College of Agriculture Applications - 2026</p>
-        </div>
-
-        {sent ? (
-          <div className={styles.done}>
-            <p>Thank you! Your email app has opened with your application details — please send the email to complete your registration.</p>
-            <button type="button" className={styles.submit} onClick={onClose}>Close</button>
+          <div className={styles.head}>
+            <h2 id="apply-title">Admissions Open 2026</h2>
+            <p>College of Agriculture Applications - 2026</p>
           </div>
-        ) : (
-          <form className={styles.form} onSubmit={handleSubmit}>
+
+          <form ref={formRef} className={styles.form} onSubmit={handleSubmit}>
             <input name="Name" required placeholder="Enter your name *" autoComplete="name" aria-label="Name" />
-            <input name="Email" type="email" required placeholder="Enter your Email address *" autoComplete="email" aria-label="Email address" />
+            <EmailInput name="Email" required placeholder="Enter your Email address *" aria-label="Email address" />
             <div className={styles.row}>
               <label className={styles.code}>
                 <select name="Code" defaultValue="+91" aria-label="Country code">
@@ -62,7 +74,7 @@ function ApplyForm({ onClose }) {
                 </select>
                 <img src="/icons/chevron-down.svg" alt="" width="16" height="16" />
               </label>
-              <input name="Mobile" type="tel" required placeholder="Enter your Mobile number *" autoComplete="tel-national" pattern="[0-9\s]{10,12}" aria-label="Mobile number" />
+              <PhoneInput name="Mobile" required placeholder="Enter your Mobile number *" aria-label="Mobile number" />
             </div>
             <div className={styles.row}>
               <input name="State" required placeholder="Enter your State *" autoComplete="address-level1" aria-label="State" />
@@ -85,11 +97,26 @@ function ApplyForm({ onClose }) {
                 notifications through Email, SMS, WhatsApp, and Calls. This consent overrides any DND/NDNC registration. *
               </span>
             </label>
-            <button type="submit" className={styles.submit}>Register Now</button>
+            <button
+              type="submit"
+              className={styles.submit}
+              disabled={!formValid || sending}
+              title={formValid ? undefined : 'Fill in all the fields and tick the consent box to register'}
+            >
+              {sending ? 'Sending…' : 'Register Now'}
+            </button>
           </form>
-        )}
+        </div>
       </div>
-    </div>
+
+      {status && (
+        <StatusCard
+          status={status}
+          onAction={status === 'success' ? onClose : () => setStatus(null)}
+          onClose={onClose}
+        />
+      )}
+    </>
   )
 }
 

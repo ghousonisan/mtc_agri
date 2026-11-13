@@ -3,7 +3,8 @@
   display: flex;
   align-items: flex-end;
   width: 100%;
-  min-height: 700px;
+  /* Fill the screen below the sticky header; grows further if the text needs it. */
+  min-height: max(420px, calc(100svh - var(--header-h, 0px)));
   overflow: hidden;
 }
 
@@ -31,7 +32,7 @@
 .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, #000);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, #000);
 }
 
 .content {
@@ -39,8 +40,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 32px;
-  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  gap: 40px;
+  width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
   padding-top: 160px;
   padding-bottom: 80px;
@@ -48,9 +49,12 @@
 }
 
 .title {
+  width: min(100%, var(--text-w, 740px));
   font-size: 40px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.5;
+  text-transform: capitalize;
+  text-box: trim-both cap alphabetic;
 }
 
 .highlight {
@@ -64,29 +68,26 @@
 }
 
 .subtitle {
-  max-width: 740px;
+  width: min(100%, var(--text-w, 740px));
   font-size: 20px;
   line-height: 1.5;
+  text-transform: capitalize;
+  text-box: trim-both cap alphabetic;
 }
 
 @media (max-width: 768px) {
-  .hero {
-    min-height: 480px;
-  }
-
-  /* Text covers more of the photo on small screens, so darken it throughout. */
   .shade {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.55) 45%, #000);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, #000);
   }
 
   .content {
-    gap: 16px;
+    gap: 20px;
     padding-top: 120px;
     padding-bottom: 40px;
   }
 
   .title {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   .subtitle {

@@ -14,7 +14,7 @@ const FACILITIES = [
   { title: 'Sports', image: img('sports'), text: 'Modern sports facilities, yoga, and fitness programmes foster physical excellence, teamwork, discipline, and holistic student development.' },
   { title: 'Yoga', image: img('yoga'), text: 'Yoga is key to the wellness program, offering training in asanas, pranayama, and meditation to boost physical health, mental balance, and well-being among students.' },
   { title: 'Transportation', image: img('transportation'), text: 'MTCA provides well-managed transportation facilities for educational tours, industrial visits, field trips, and extension activities, ensuring safe, convenient, and enriching learning experiences beyond the classroom.' },
-  { title: 'Seminar Hall', image: img('seminar-hall'), text: 'A spacious, acoustically treated auditorium for hosting guest lectures, workshops, cultural events, and national conferences.' },
+  { title: 'Auditorium', image: img('seminar-hall'), text: 'A spacious, acoustically treated auditorium for hosting guest lectures, workshops, cultural events, and national conferences.' },
   { title: 'Cafeteria', image: img('cafeteria'), text: 'Hygienic cafeteria serving nutritious and delicious meals and snacks.' },
 ]
 
@@ -22,7 +22,7 @@ export default function Facilities() {
   return (
     <div className={p.page}>
       <section className={`container ${p.section} ${s.inner}`}>
-        <div className={s.head}>
+        <div className={`${s.head} ${s.headTight}`}>
           <h1 className={s.title}>Our Facilities</h1>
           <p className={`${s.lead} ${styles.lead}`}>
             A world-class learning environment equipped with modern infrastructure to support academic excellence and

@@ -54,21 +54,21 @@ const LEADERS = [
 export default function About() {
   return (
     <div className={p.page}>
-      <PageHero
+      <PageHero mobileImage="/images/mobile/about-hero.webp" textWidth={867}
         image="/images/about/hero.webp"
         title="About Mother Terasa"
         highlight="College of Education"
         subtitle="Nurturing competent, compassionate, and innovative educators since 2005."
       />
 
-      <section className={`container ${p.section}`}>
-        <div className={p.split}>
-          <div className={p.stack}>
+      <section className={`container ${p.section} ${styles.compact}`}>
+        <div className={`${p.split} ${styles.tight} ${styles.overview}`}>
+          <div className={`${p.stack} ${styles.overviewStack}`}>
             <p className={p.eyebrow}>About MTCA</p>
             <h2 className={p.h2}>Institution Overview</h2>
             <div className={p.body}>
               <p>
-                Mother Teresa College of Agriculture provides B.Sc. (Hons.) Agriculture and B.Sc. (Hons.) Horticulture
+                Mother Teresa College of Agriculture provides B.Sc.(Hons.) Agriculture and B.Sc.(Hons.) Horticulture
                 programmes quality education, practical exposure, and research opportunities to develop future
                 agricultural professionals. Established with a vision to transform agricultural education, we blend
                 traditional farming wisdom with modern scientific advancements.
@@ -83,8 +83,8 @@ export default function About() {
         </div>
       </section>
 
-      <section className={`container ${p.section}`}>
-        <div className={p.split}>
+      <section className={`container ${p.section} ${styles.compact}`}>
+        <div className={`${p.split} ${styles.tight}`}>
           <img src="/images/about/vision.webp" alt="Students in a classroom under the trees" className={`${p.splitImg} ${styles.visionImg}`} loading="lazy" data-reveal="left" />
           <div className={styles.visionText} data-reveal="right">
             <div className={p.stack}>
@@ -104,7 +104,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className={`${p.section} ${p.tinted}`}>
+      <section className={`${p.section} ${p.tinted} ${styles.compact}`}>
         <div className={`container ${styles.values}`}>
           <SectionHeading title="Core Values" />
           <p className={styles.valuesLead}>The principles that guide our institution's culture and decision-making.</p>
@@ -114,7 +114,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className={`container ${p.section} ${styles.leaders}`}>
+      <section className={`container ${p.section} ${styles.leaders} ${styles.compact}`}>
         <div className={styles.leadersHead}>
           <h2 className={styles.leadersTitle}>Leadership Messages</h2>
           <p className={styles.leadersLead}>
@@ -123,7 +123,7 @@ export default function About() {
           </p>
         </div>
         {LEADERS.map((l) => (
-          <article key={l.heading} className={`${p.split} ${styles.leader}`}>
+          <article key={l.heading} className={`${p.split} ${styles.leader} ${styles.tight}`}>
             <div className={styles.leaderText} data-reveal="left">
               <h3 className={styles.leaderHeading}>{l.heading}</h3>
               <p>

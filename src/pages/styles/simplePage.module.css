@@ -26,15 +26,28 @@
   text-align: center;
 }
 
+/* Titles and copy whose line boxes are trimmed to the cap height in the frames. */
+.trim {
+  text-box: trim-both cap alphabetic;
+}
+
 .lead {
   font-size: 20px;
   line-height: 1.5;
 }
 
+/* E-learning: the second card grid tucks 20px under its heading. */
+.gridAfterTitle {
+  margin-top: -20px;
+}
+
 .justified {
+  margin-top: -20px;
   font-size: 20px;
   line-height: 1.5;
   text-align: justify;
+  text-transform: capitalize;
+  text-box: trim-both cap alphabetic;
 }
 
 /* Three photos with the middle one centred; the outer two bleed off the edges. */
@@ -58,13 +71,49 @@
   height: 80px;
 }
 
+/* IQAC: a single 320px document card on desktop. */
+.iqacGrid {
+  grid-template-columns: 320px;
+}
+
 @media (max-width: 768px) {
+  /* Full width inside the global gutter on phones. */
+  .iqacGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .inner {
-    gap: 32px;
+    gap: 20px;
+    padding-block: 20px;
+  }
+
+  .headTight {
+    gap: 12px;
+  }
+
+  .slate {
+    padding-block: 20px;
+  }
+
+  .slate .inner {
+    padding-block: 0;
+  }
+
+  /* E-learning blocks: 60px under the intro, 20px between the blocks, 40px under the second heading. */
+  .headLoose {
+    margin-bottom: 40px;
+  }
+
+  .titleSplit {
+    margin-bottom: 20px;
+  }
+
+  .gridAfterTitle {
+    margin-top: 0;
   }
 
   .title {
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .lead,
@@ -73,6 +122,7 @@
   }
 
   .justified {
+    margin-top: 0;
     text-align: left;
   }
 
@@ -82,11 +132,11 @@
   }
 
   .strip img {
-    flex-basis: 85%;
-    height: 240px;
+    flex-basis: 280px;
+    height: 181px;
   }
 
   .ctaGap {
-    height: 40px;
+    height: 0;
   }
 }

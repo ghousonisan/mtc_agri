@@ -13,12 +13,12 @@ export default function Program({ program }) {
 
   return (
     <div className={p.page}>
-      <PageHero image={d.hero} imagePosition="center 96%" title={d.title} highlight={d.highlight} subtitle={d.subtitle}>
-        <Button href={d.syllabus} variant="glass" iconLeft="/icons/download.svg" download>Download Syllabus</Button>
-        <ApplyButton />
+      <PageHero mobileImage={d.heroMobile} textWidth={690} image={d.hero} imagePosition="center 96%" title={d.title} highlight={d.highlight} subtitle={d.subtitle} actionsClassName={styles.heroActions}>
+        <Button href={d.syllabus} variant="glass" iconLeft="/icons/download.svg" className={`${styles.heroBtn} ${styles.syllabusBtn}`} download>Download Syllabus</Button>
+        <ApplyButton className={styles.heroBtn} />
       </PageHero>
 
-      <section className={`container ${p.section}`}>
+      <section className={`container ${p.section} ${styles.compact}`}>
         <div className={`${p.split} ${d.imageFirst ? p.splitReverse : ''} ${styles.overview}`}>
           <div className={styles.overviewText} data-reveal={d.imageFirst ? 'right' : 'left'}>
             <div className={p.stack}>
@@ -42,7 +42,7 @@ export default function Program({ program }) {
         </div>
       </section>
 
-      <section className={`${p.section} ${styles.methodSection}`}>
+      <section className={`${p.section} ${styles.methodSection} ${styles.compact}`}>
         <div className={`container ${styles.inner}`}>
           <SectionHeading
             title="Learning Methodology"
@@ -60,7 +60,7 @@ export default function Program({ program }) {
         </div>
       </section>
 
-      <section className={`container ${p.section} ${styles.inner}`}>
+      <section className={`container ${p.section} ${styles.inner} ${styles.compact}`}>
         <SectionHeading title="Career Opportunities" />
         <div className={`${p.grid2} ${styles.careers}`}>
           {d.careers.map((c) => (
@@ -73,7 +73,7 @@ export default function Program({ program }) {
         </div>
       </section>
 
-      <section className={`${p.section} ${styles.domainSection}`}>
+      <section className={`${p.section} ${styles.domainSection} ${styles.compact}`}>
         <div className={`container ${styles.inner}`}>
           <SectionHeading
             tone="light"
@@ -82,7 +82,7 @@ export default function Program({ program }) {
           />
           <div className={styles.domains}>
             {d.domains.map((dom) => (
-              <div key={dom.title} className={styles.domain} data-reveal="zoom">
+              <div key={dom.title} className={styles.domain} data-reveal="zoom" style={{ '--w': `${dom.width}px` }}>
                 <h3>{dom.title}</h3>
                 <ul>
                   {dom.items.map((i) => <li key={i}>{i}</li>)}

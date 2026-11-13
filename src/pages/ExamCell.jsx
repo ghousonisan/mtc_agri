@@ -8,7 +8,7 @@ export default function ExamCell() {
   return (
     <div className={p.page}>
       <section className={`container ${p.section} ${styles.inner}`}>
-        <h1 className={styles.title}>Examination <span className={p.yellow}>Cell</span></h1>
+        <h1 className={`${styles.title} ${styles.trim}`}>Examination <span className={p.yellow}>Cell</span></h1>
         <div className={styles.strip} data-reveal="zoom">
           {PHOTOS.map((src) => <img key={src} src={src} alt="Students writing examinations" />)}
         </div>

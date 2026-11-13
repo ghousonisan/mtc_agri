@@ -6,6 +6,11 @@ const HEIGHTS = [600, 500, 400, 300, 200]
 const RATIO = 923 / 600
 const GAP = 40
 
+// Phone frames: a 182px active photo, neighbours at 117px and a 20px gap; narrower than this uses them.
+const COMPACT_BELOW = 600
+const COMPACT_HEIGHTS = [182, 117, 90, 70, 50]
+const COMPACT_GAP = 20
+
 // Coverflow-style slider: the active photo sits centred and its neighbours step down in size.
 export default function TourSlider({ photos, interval = 4000 }) {
   const trackRef = useRef(null)
@@ -27,11 +32,13 @@ export default function TourSlider({ photos, interval = 4000 }) {
     return () => clearInterval(t)
   }, [paused, photos.length, interval])
 
-  // Scale the whole strip down on narrow screens so the active photo always fits.
-  const scale = Math.min(1, (width * 0.82) / (HEIGHTS[0] * RATIO))
-  const gap = GAP * scale
+  // Scale the whole strip down on mid-size screens so the active photo always fits.
+  const compact = width < COMPACT_BELOW
+  const steps = compact ? COMPACT_HEIGHTS : HEIGHTS
+  const scale = compact ? 1 : Math.min(1, (width * 0.82) / (HEIGHTS[0] * RATIO))
+  const gap = compact ? COMPACT_GAP : GAP * scale
   const sizes = photos.map((_, i) => {
-    const h = HEIGHTS[Math.min(Math.abs(i - active), HEIGHTS.length - 1)] * scale
+    const h = steps[Math.min(Math.abs(i - active), steps.length - 1)] * scale
     return { h, w: h * RATIO }
   })
   const before = sizes.slice(0, active).reduce((sum, s) => sum + s.w + gap, 0)
@@ -42,7 +49,7 @@ export default function TourSlider({ photos, interval = 4000 }) {
       className={styles.slider}
       ref={trackRef}
       data-reveal="zoom"
-      style={{ height: HEIGHTS[0] * scale }}
+      style={{ height: steps[0] * scale }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

@@ -92,8 +92,10 @@
   color: var(--black);
 }
 
+/* Top-aligned so a warning under the mobile number doesn't stretch the country code beside it. */
 .row {
   display: flex;
+  align-items: flex-start;
   gap: 20px;
 }
 
@@ -152,13 +154,10 @@
   background: #276b2b;
 }
 
-.done {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  font-size: 18px;
-  line-height: 1.5;
-  text-align: center;
+.submit:disabled {
+  background: var(--green);
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 @media (max-width: 640px) {

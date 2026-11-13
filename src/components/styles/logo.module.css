@@ -1,109 +1,134 @@
+/* Sizes from the Figma header/footer logo: a 64×58 mark beside the name, the tagline and the affiliation line. */
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .mark {
-  width: 80px;
-  height: 80px;
+  width: 64px;
+  height: 58px;
   object-fit: cover;
 }
 
+/* min-content makes the block as wide as its widest unbreakable line, so all three lines share one width. */
 .text {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  width: min-content;
   white-space: nowrap;
 }
 
+/* The letters are spread edge to edge, so the name lines up with the tagline on both sides. */
 .name {
+  display: flex;
+  justify-content: space-between;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 23px;
+  font-size: 24px;
   line-height: 1.1;
+  text-box: trim-both cap alphabetic;
 }
 
 .tagline {
   font-size: 16px;
-  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
+  text-align-last: justify;
+  text-box: trim-both cap alphabetic;
 }
 
-/* In the header the tagline breaks onto two lines: "College of Agriculture / & Horticulture". */
-.header .amp {
-  display: block;
+.affiliation {
+  font-size: 8px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-align-last: justify;
+  text-box: trim-both cap alphabetic;
 }
 
 .header {
   color: var(--green);
 }
 
+.header .affiliation {
+  color: #025025;
+}
+
 .footer {
-  align-items: flex-start;
-  gap: 17px;
   color: var(--white);
 }
 
-.footer .mark {
-  width: 100px;
-  height: 100px;
-}
-
-.footer .name {
-  font-size: 36px;
-}
-
-.footer .text {
-  gap: 10px;
-}
-
-.affiliation {
-  font-size: 16px;
-  line-height: 20px;
-  white-space: normal;
-  max-width: 340px;
-}
-
+/* Phones follow the Figma mobile frames ("Desktop - 309" header and footer): an 80px mark, the name
+   at its natural spacing and a plain Regular tagline, instead of the edge-to-edge desktop lockup. */
 @media (max-width: 768px) {
-  .footer {
+  .logo {
     gap: 13px;
   }
 
-  .footer .mark {
+  .mark {
     width: 80px;
     height: 80px;
   }
 
-  .footer .name {
+  .name {
+    display: block;
     font-size: 23px;
   }
 
-  .footer .tagline {
-    font-size: 15px;
-    white-space: normal;
-  }
-
-  .footer .amp {
-    display: inline;
+  .tagline {
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0;
+    text-align-last: auto;
   }
 
   .affiliation {
-    font-size: 12px;
-    text-transform: uppercase;
+    text-align-last: auto;
+  }
+
+  /* Header: name over a two-line tagline ("College of Agriculture" / "& Horticulture"), no affiliation. */
+  .header .tagline {
+    font-size: 16px;
+  }
+
+  .header .amp {
+    display: block;
+  }
+
+  .header .affiliation {
+    display: none;
+  }
+
+  /* Footer: the mark stacked above the name, one-line tagline and a wrapping affiliation line. */
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .footer .text {
+    gap: 16px;
+    width: auto;
+  }
+
+  .footer .tagline {
+    font-size: 0.9375rem;
     white-space: normal;
-    gap: 12px;
+  }
+
+  .footer .affiliation {
+    font-size: 0.75rem;
+    white-space: normal;
   }
 }
 
-@media (max-width: 400px) {
+/* Very narrow phones: scale the header lockup down so it still fits beside the menu button. */
+@media (max-width: 360px) {
   .header .mark {
-    width: 64px;
-    height: 64px;
+    width: 60px;
+    height: 60px;
   }
 
   .header .name {
@@ -112,10 +137,6 @@
 
   .header .tagline {
     font-size: 13px;
-    line-height: 16px;
-  }
-
-  .footer .name {
-    font-size: 20px;
+    line-height: 17px;
   }
 }

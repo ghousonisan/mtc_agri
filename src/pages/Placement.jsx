@@ -10,7 +10,7 @@ function Line({ line }) {
   return Array.isArray(line) ? <p>{line[0]}<strong>{line[1]}</strong></p> : <p>{line}</p>
 }
 
-function RankCard({ name, image, lines }) {
+function RankCard({ name, image, photo, lines }) {
   return (
     <article className={styles.card} data-reveal="up">
       <div className={styles.panel}>
@@ -19,7 +19,13 @@ function RankCard({ name, image, lines }) {
           {lines.map((l, i) => <Line key={i} line={l} />)}
         </div>
       </div>
-      <img src={image} alt={name} className={styles.photo} loading="lazy" />
+      <img
+        src={image}
+        alt={name}
+        className={styles.photo}
+        style={photo ? { '--w': `${photo[0]}px`, '--h': `${photo[1]}px`, '--r': `${photo[2]}px` } : undefined}
+        loading="lazy"
+      />
     </article>
   )
 }
@@ -27,7 +33,7 @@ function RankCard({ name, image, lines }) {
 function RankSection({ title, highlight, people }) {
   return (
     <section className={styles.section}>
-      <h2 className={s.title}>{title} <span className={p.yellow}>{highlight}</span></h2>
+      <h2 className={`${s.title} ${s.trim}`}>{title} <span className={p.yellow}>{highlight}</span></h2>
       <div className={styles.grid}>
         {people.map((r) => <RankCard key={r.name + r.image} {...r} />)}
       </div>
@@ -38,7 +44,7 @@ function RankSection({ title, highlight, people }) {
 export default function Placement() {
   return (
     <div className={p.page}>
-      <PageHero
+      <PageHero mobileImage="/images/mobile/placement-hero.webp" textWidth={791}
         image="/images/placement/hero.webp"
         title="Placement & Career"
         highlight="Development Cell"

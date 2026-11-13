@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 80px;
-  padding-block: 80px;
+  padding-block: 80px 120px;
 }
 
 .row {
@@ -81,6 +81,10 @@
   gap: 12px;
   font-size: 16px;
   text-align: center;
+}
+
+.seatsText {
+  max-width: 856px;
 }
 
 .seatRow {
@@ -163,6 +167,11 @@
   right: -73px;
 }
 
+/* Phones stack the cards, so one vertical arrow runs through the donut instead. */
+.arrowMobile {
+  display: none;
+}
+
 .donutCenter {
   position: absolute;
   inset: 20px;
@@ -207,8 +216,8 @@
 
 @media (max-width: 768px) {
   .sections {
-    gap: 48px;
-    padding-block: 40px;
+    gap: 40px;
+    padding-block: 20px;
   }
 
   .row {
@@ -216,7 +225,22 @@
   }
 
   .cutoffRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Each cutoff reads as one row: group on the left, mark on the right. */
+  .cutoffRow .box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .introLarge h2 {
+    font-size: 32px;
+  }
+
+  .mark {
+    line-height: 1.5;
   }
 
   .tall,
@@ -224,15 +248,36 @@
     min-height: 0;
   }
 
-  .mark {
-    font-size: 32px;
+  .seats {
+    gap: 20px;
   }
 
-  .seats {
-    gap: 32px;
+  .seatRow {
+    gap: 20px;
   }
 
   .quota {
-    width: 100%;
+    width: 305px;
+    max-width: 100%;
+  }
+
+  .donutWrap {
+    height: 270px;
+  }
+
+  .arrowLeft,
+  .arrowRight {
+    display: none;
+  }
+
+  .arrowMobile {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 305px;
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%) rotate(90deg);
   }
 }

@@ -1,8 +1,6 @@
-import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import CtaBanner from '../components/CtaBanner'
 import TourSlider from '../components/TourSlider'
-import { albumPath } from '../data/gallery'
 import p from './styles/page.module.css'
 import s from './styles/simplePage.module.css'
 import styles from './styles/tours.module.css'
@@ -36,7 +34,7 @@ const TOURS = [
 export default function Tours() {
   return (
     <div className={p.page}>
-      <PageHero
+      <PageHero mobileImage="/images/mobile/tours-hero.webp" textWidth={760}
         image="/images/tours/hero.webp"
         title="Educational Tours & Field Visits at Mother Terasa College of"
         highlight="Agriculture"
@@ -46,13 +44,9 @@ export default function Tours() {
       <div className={`container ${p.section} ${styles.tours}`}>
         {TOURS.map((t) => (
           <section key={t.album} className={styles.tour}>
-            <h2 className={s.title}>{t.title} <span className={p.yellow}>{t.highlight}</span></h2>
+            <h2 className={`${s.title} ${s.trim}`}>{t.title} <span className={p.yellow}>{t.highlight}</span></h2>
             <TourSlider photos={t.photos} />
             <p className={styles.text} data-reveal="up">{t.text}</p>
-            <Link to={albumPath(t.album)} className={styles.more}>
-              View full gallery
-              <img src="/icons/arrow-right-green.svg" alt="" width="24" height="24" />
-            </Link>
           </section>
         ))}
       </div>

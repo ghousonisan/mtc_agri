@@ -11,6 +11,11 @@
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
 }
 
+/* Single-line cards (IQAC) are only as tall as their content. */
+.compact {
+  min-height: 0;
+}
+
 .title {
   font-size: 20px;
   font-weight: 600;
@@ -29,12 +34,3 @@
   background: #276b2b;
 }
 
-@media (max-width: 768px) {
-  .card {
-    min-height: 0;
-  }
-
-  .title {
-    font-size: 18px;
-  }
-}

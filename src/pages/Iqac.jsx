@@ -7,17 +7,17 @@ import s from './styles/simplePage.module.css'
 export default function Iqac() {
   return (
     <div className={p.page}>
-      <PageHero
+      <PageHero textWidth={802}
         image="/images/iqac/hero.webp"
         title="Internal Quality Assurance Cell"
         highlight="(IQAC)"
         subtitle="Dedicated to advancing a culture of continuous growth, academic excellence, and quality assurance in agriculture through strategic planning, innovation, and best practices."
       />
 
-      <section className={`container ${p.section}`}>
+      <section className={`container ${p.section}`} style={{ paddingBottom: 60 }}>
         <h2 className={s.title}>Internal Quality Assurance Cell <span className={p.yellow}>(IQAC)</span></h2>
-        <div className={p.grid4}>
-          <DownloadCard title="IQAC" href="https://www.motherterasaagricollege.com/images/committe/IQAC.pdf" />
+        <div className={`${p.grid4} ${s.iqacGrid}`}>
+          <DownloadCard compact title="IQAC" href="/IQAC.pdf" />
         </div>
       </section>
 

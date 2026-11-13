@@ -31,16 +31,16 @@
 
 @media (max-width: 768px) {
   .content {
-    gap: 56px;
+    gap: 40px;
     padding-block: 40px;
   }
 
   .areas {
-    gap: 32px;
+    gap: 40px;
   }
 
   .eyebrow {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .lead {

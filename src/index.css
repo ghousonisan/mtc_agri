@@ -14,7 +14,6 @@
   --font-sans: 'Poppins', system-ui, sans-serif;
   --font-display: 'Playfair Display SC', Georgia, serif;
 
-  --container: 1280px;
   --gutter: 80px;
 
   font-family: var(--font-sans);
@@ -46,6 +45,16 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Scrollbars are hidden site-wide; scrolling by wheel, touch and keyboard still works. */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -57,6 +66,11 @@ h3,
 h4,
 p {
   margin: 0;
+}
+
+/* Figma draws list bullets as small dots. */
+li::marker {
+  font-size: 0.8em;
 }
 
 img {
@@ -78,9 +92,9 @@ button {
   cursor: pointer;
 }
 
-/* Centered 1280px content column with responsive gutters. */
+/* Content column: the full width inside the global gutter, lining up with the header on every screen size. */
 .container {
-  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 
@@ -113,23 +127,21 @@ button {
   transform: scale(0.9);
 }
 
-.reveal.is-visible {
+/* Extra [data-reveal] weight so the settled state also beats the phone-size starting offsets below,
+   which come later in the file; otherwise elements stay shifted after revealing on mobile. */
+.reveal.is-visible,
+.reveal[data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
 
-/* Shorter travel on phones so nothing pokes past the screen edge. */
+/* Phones stack side-by-side blocks, so left/right slides would leave a photo and its text offset in
+   opposite directions while animating. Everything rises vertically instead and stays inside the gutter. */
 @media (max-width: 768px) {
-  .reveal[data-reveal='up'] {
-    transform: translateY(24px);
-  }
-
-  .reveal[data-reveal='left'] {
-    transform: translateX(-24px);
-  }
-
+  .reveal[data-reveal='up'],
+  .reveal[data-reveal='left'],
   .reveal[data-reveal='right'] {
-    transform: translateX(24px);
+    transform: translateY(24px);
   }
 
   .reveal[data-reveal='zoom'] {

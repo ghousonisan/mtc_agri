@@ -3,27 +3,52 @@
   top: 0;
   z-index: 50;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 100px;
-  padding: 10px var(--gutter);
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  flex-direction: column;
+  gap: 19px;
+  padding: 20px var(--gutter);
+  background: var(--white);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* Desktop navigation */
-.desktopNav {
+/* Top row: logo on the left, Contact Us + Apply Now on the right. */
+.topBar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 20px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contactBtn {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.contactBtn:hover {
+  background: #b9d4ba;
+}
+
+/* Desktop navigation: a centred row beneath the top bar. */
+.desktopNav {
+  display: flex;
+  justify-content: center;
 }
 
 .navList {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 27px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -34,7 +59,9 @@
 }
 
 .navLink {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 10px;
   font-size: 16px;
   font-weight: 500;
@@ -52,9 +79,20 @@
   color: var(--green);
 }
 
+.navChevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* Opens 8px below the header's bottom edge: the nav row sits 20px above that edge (header padding). */
 .dropdown {
+  --drop-gap: 28px;
   position: absolute;
-  top: 100%;
+  top: calc(100% + var(--drop-gap));
   left: 0;
   display: flex;
   flex-direction: column;
@@ -70,8 +108,17 @@
   transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
 }
 
-.navItem:hover .dropdown,
-.navItem:focus-within .dropdown {
+/* Invisible bridge over the gap so the dropdown stays open while the pointer moves down to it. */
+.dropdown::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--drop-gap);
+}
+
+.navItem:hover .dropdown {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -88,6 +135,61 @@
 .dropdownLink:hover,
 .dropdownActive {
   background: var(--green-soft);
+}
+
+/* Sub-menu inside a dropdown (Academics › Courses Offered). */
+.subItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.subItem > .dropdownLink {
+  cursor: default;
+}
+
+/* Keep "Courses Offered" highlighted while the pointer is over its panel. */
+.subItem:hover > .dropdownLink,
+.subItem:focus-within > .dropdownLink {
+  background: var(--green-soft);
+}
+
+/* Same 320px card as the dropdown, --sub-gap to its right and top-aligned with it.
+   The extra 12px clears the dropdown's own padding beside "Courses Offered". */
+.subDropdown {
+  --sub-gap: 12px;
+  position: absolute;
+  top: -12px;
+  left: calc(100% + 12px + var(--sub-gap));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 320px;
+  padding: 12px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-6px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+
+/* Invisible bridge across the gap so the panel stays open while the pointer crosses it. */
+.subDropdown::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: calc(12px + var(--sub-gap));
+  height: 100%;
+}
+
+.subItem:hover .subDropdown,
+.subItem:focus-within .subDropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
 }
 
 .applyBtn {
@@ -111,6 +213,14 @@
   height: 24px;
 }
 
+/* z-index -1 inside the header's stacking context: it covers the page, but the header's own
+   content (logo, menu button, the menu itself) still sits above it and stays tappable. */
+.menuBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
 .mobileMenu {
   position: absolute;
   top: calc(100% + 8px);
@@ -121,6 +231,8 @@
   width: min(320px, calc(100vw - 2 * var(--gutter)));
   max-height: calc(100vh - 124px);
   overflow-y: auto;
+  /* Scrolling a long menu shouldn't hand off to the (locked) page behind it. */
+  overscroll-behavior: contain;
   padding: 12px;
   background: var(--white);
   border-radius: 12px;
@@ -176,6 +288,29 @@
   font-weight: 600;
 }
 
+/* Nested group in the mobile menu: "Courses Offered" heading with its programmes indented beneath. */
+.mobileGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobileGroupLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.mobileNested {
+  margin-left: 12px;
+}
+
 .mobileApply {
   padding: 8px;
   border-radius: 10px;
@@ -186,12 +321,24 @@
   text-align: center;
 }
 
-@media (max-width: 1240px) {
-  .desktopNav {
+@media (max-width: 1024px) {
+  .header {
+    padding-block: 12px;
+  }
+
+  .desktopNav,
+  .actions {
     display: none;
   }
 
   .menuToggle {
     display: block;
+  }
+}
+
+/* Mobile frame: 10px above and below the 80px logo, 16px sides (the gutter). */
+@media (max-width: 768px) {
+  .header {
+    padding-block: 10px;
   }
 }

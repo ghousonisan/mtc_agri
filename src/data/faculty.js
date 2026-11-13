@@ -18,7 +18,7 @@ export const FACULTY = [
     key: 'crop-improvement',
     members: [
       f('ramya', 'Dr. Ramya B, Ph.D.', 'Associate Professor (PBG) & HOD'),
-      f('kalaiyarasi', 'Dr. Kalaiyarasi G, Ph.D.', 'Assistant Professor (Seed Sci. Tech.)'),
+      f('kalaiyarasi', 'Dr. Kalaiyarasi G, Ph.D.', 'Assistant Professor (Seed Sci.Tech.)'),
       f('johnny-subakar', 'Dr. Johnny Subakar Ivin J, Ph.D.', 'Assistant Professor (Biotech)'),
       f('karthikeyan', 'Dr. Karthikeyan M, Ph.D.', 'Assistant Professor (PBG)'),
     ],
@@ -28,7 +28,7 @@ export const FACULTY = [
     key: 'crop-protection',
     members: [
       f('dhanapal', 'Dr. Dhanapal R, Ph.D.', 'Associate Professor (Ento)'),
-      f('kanagaraj', 'Dr. Kanagaraj L, Ph.D.', 'Assistant Professor (Ento)'),
+      f('kanagaraj', 'Mr. Kanagaraj L, M.Sc.', 'Assistant Professor (Ento)'),
       f('sariga', 'Dr. Sariga R, Ph.D.', 'Assistant Professor (Pathology)'),
     ],
   },

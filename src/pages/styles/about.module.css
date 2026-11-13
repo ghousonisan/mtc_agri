@@ -6,6 +6,15 @@
   border-radius: 20px;
 }
 
+/* The copy column is 680px wide in the frame, with the photo pushed to the right edge. */
+.overview {
+  justify-content: space-between;
+}
+
+.overviewStack {
+  max-width: 680px;
+}
+
 .visionImg {
   width: 600px;
   height: 580px;
@@ -22,6 +31,10 @@
 
 .mission {
   gap: 0;
+}
+
+.mission li + li {
+  margin-top: 0;
 }
 
 .values {
@@ -133,9 +146,46 @@
 }
 
 @media (max-width: 768px) {
+  .compact {
+    padding-block: 20px;
+  }
+
+  .tight {
+    gap: 20px;
+  }
+
+  /* The overview and vision photos sit below their copy on phones. */
+  .overviewImg {
+    aspect-ratio: 343 / 425;
+  }
+
+  .visionImg {
+    order: 1;
+    aspect-ratio: 343 / 332;
+    border-radius: 40px;
+  }
+
+  .visionText {
+    gap: 20px;
+  }
+
+  .mission {
+    padding-left: 24px;
+  }
+
+  /* Core values stack as full-width pills. */
+  /* align-self: the parent centres its children, which would shrink the list to its widest pill. */
+  .valueList {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+    margin: 0;
+  }
+
   .value {
-    padding: 10px 32px;
-    font-size: 16px;
+    padding: 12px 16px;
+    font-size: 20px;
+    text-align: center;
   }
 
   .valuesLead,
@@ -145,7 +195,11 @@
   }
 
   .leaders {
-    gap: 40px;
+    gap: 20px;
+  }
+
+  .leadersHead {
+    margin-bottom: 0;
   }
 
   .leadersTitle,
@@ -154,14 +208,10 @@
   }
 
   .leaderText {
-    gap: 16px;
+    gap: 20px;
   }
 
   .leaderImg {
-    border-radius: 40px;
-  }
-
-  .visionText {
-    gap: 32px;
+    border-radius: 80px;
   }
 }

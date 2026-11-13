@@ -8,7 +8,7 @@ import styles from './styles/committees.module.css'
 export default function Committees() {
   return (
     <div className={p.page}>
-      <PageHero
+      <PageHero mobileImage="/images/mobile/committees-hero.webp" textWidth={802}
         image="/images/committees/hero.webp"
         title="Institutional"
         highlight="Committees"

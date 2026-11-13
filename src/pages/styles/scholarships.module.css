@@ -22,6 +22,19 @@
   --ink: #cc9308;
 }
 
+/* The CTA banner follows these two sections, so the page keeps only a small gap below it. */
+.page {
+  padding-bottom: 40px;
+}
+
+.programs {
+  padding-bottom: 40px;
+}
+
+.benefited {
+  padding-top: 40px;
+}
+
 .schemes {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -92,20 +105,23 @@
 }
 
 @media (max-width: 768px) {
+  .page {
+    padding-bottom: 0;
+  }
+
+  .programs,
+  .benefited {
+    gap: 20px;
+    padding-block: 20px;
+  }
+
+  /* One scheme per row, spanning the full width inside the global gutter. */
   .schemes {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .table th {
-    font-size: 15px;
-  }
-
-  .table td {
-    font-size: 14px;
-  }
-
-  .table th,
-  .table td {
-    height: 56px;
+  /* Four 320px columns, scrolled sideways inside the wrapper. */
+  .table {
+    min-width: 1280px;
   }
 }

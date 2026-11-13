@@ -33,7 +33,7 @@ export default function ELearning() {
     <div className={p.page}>
       <section className={`${p.section} ${styles.slate}`}>
         <div className={`container ${styles.inner}`}>
-          <div className={styles.head}>
+          <div className={`${styles.head} ${styles.headLoose}`}>
             <h1 className={styles.title}>E-Learning <span className={p.yellow}>Resources</span></h1>
             <p className={styles.lead}>
               Access a wide range of digital learning resources, online courses, e-books, agricultural learning platforms,
@@ -45,8 +45,8 @@ export default function ELearning() {
             {RESOURCES.map((r) => <DownloadCard key={r.title} {...r} />)}
           </div>
 
-          <h2 className={styles.title}>National Agriculture Learning <span className={p.yellow}>Centre Courses</span></h2>
-          <div className={p.grid3} style={{ marginTop: -20 }}>
+          <h2 className={`${styles.title} ${styles.titleSplit}`}>National Agriculture Learning <span className={p.yellow}>Centre Courses</span></h2>
+          <div className={`${p.grid3} ${styles.gridAfterTitle}`}>
             {NALC_COURSES.map((r) => <DownloadCard key={r.title} {...r} />)}
           </div>
         </div>

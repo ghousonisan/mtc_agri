@@ -37,27 +37,18 @@
   flex-direction: column;
   gap: 8px;
   font-size: 16px;
+  line-height: 24px;
   text-align: center;
+  text-transform: capitalize;
 }
 
+/* Phones show one card per row, spanning the full width inside the global gutter. */
 @media (max-width: 700px) {
   .grid {
-    gap: 32px 16px;
+    gap: 20px;
   }
 
   .card {
-    width: calc(50% - 8px);
-    gap: 12px;
-  }
-
-  .photo {
-    height: auto;
-    aspect-ratio: 305 / 360;
-    padding-top: 15%;
-  }
-
-  .caption {
-    gap: 4px;
-    font-size: 13px;
+    width: 100%;
   }
 }

@@ -7,7 +7,7 @@ const STREAMS = [
   { title: 'Group I', items: ['Physics', 'Chemistry', 'Biology', 'Mathematics'] },
   {
     title: 'Group II',
-    items: ['Physics', 'Chemistry', 'Biology', 'Biotechnology/Biochemistry/Home Science/Microbiology/Computer Science/Agriculture/Horticulture/Environmental Science'],
+    items: ['Physics', 'Chemistry', 'Biology', 'Biotechnology/​Biochemistry/​Home Science/​Microbiology/​Computer Science/​Agriculture/​Horticulture/​Environmental Science'],
   },
   { title: 'Group III', items: ['Physics', 'Chemistry', 'Botany', 'Zoology'] },
 ]
@@ -47,9 +47,9 @@ const SCHOLARSHIPS = [
   },
 ]
 
-function Intro({ eyebrow, title, text }) {
+function Intro({ eyebrow, title, text, large }) {
   return (
-    <div className={styles.intro} data-reveal="left">
+    <div className={`${styles.intro} ${large ? styles.introLarge : ''}`} data-reveal="left">
       <p className={styles.eyebrow}>{eyebrow}</p>
       <h2 className={p.h2}>{title}</h2>
       <p>{text}</p>
@@ -60,7 +60,7 @@ function Intro({ eyebrow, title, text }) {
 export default function Admission() {
   return (
     <div className={p.page}>
-      <PageHero
+      <PageHero mobileImage="/images/mobile/admission-hero.webp" textWidth={802}
         image="/images/admission/hero.webp"
         title="Admission"
         highlight="Procedure"
@@ -70,9 +70,10 @@ export default function Admission() {
       <div className={`container ${styles.sections}`}>
         <section className={styles.row}>
           <Intro
+            large
             eyebrow="Eligibility"
             title="Eligible Streams"
-            text="Candidates should have passed all subjects in the academic stream of the qualifying examination (10+2) under a recognized board."
+            text="Candidates should have passed all subjects in the academic stream of the qualifying examination (10,+2) under a recognized board."
           />
           {STREAMS.map((s) => (
             <div key={s.title} className={`${styles.box} ${styles.tall}`} data-reveal="up">
@@ -85,7 +86,7 @@ export default function Admission() {
         </section>
 
         <section className={`${styles.row} ${styles.cutoffRow}`}>
-          <Intro eyebrow="Minimum Qualifying Marks" title="Cutoff Marks" text="Minimum qualifying marks in higher secondary examination" />
+          <Intro large eyebrow="Minimum Qualifying Marks" title="Cutoff Marks" text="Minimum qualifying marks in higher secondary examination" />
           {CUTOFFS.map((c) => (
             <div key={c.group} className={styles.box} data-reveal="zoom">
               <h3 className={styles.boxTitle}>{c.group}</h3>
@@ -98,9 +99,9 @@ export default function Admission() {
           <div className={styles.seatsHead}>
             <p className={styles.eyebrow}>Seat Allocation</p>
             <h2 className={p.h2}>B.Sc. (Hons.) Agriculture &amp; Horticulture</h2>
-            <p>
-              Out of the total seats, 65% (108 seats) will be admitted through the TNAU Single Window System, and the
-              remaining 35% (58 seats) will be filled by management as per the eligibility norms.
+            <p className={styles.seatsText}>
+              Out of the total seats, 65% (108 seats)will be admitted through the TNAU single window System, and the
+              remaining 35% (58 seats)will be filled by management as per the eligibility norms.
             </p>
           </div>
           <div className={styles.seatRow}>
@@ -113,6 +114,7 @@ export default function Admission() {
               <div className={styles.donut}>
                 <img src="/icons/seat-arrow-left.svg" alt="" className={styles.arrowLeft} />
                 <img src="/icons/seat-arrow-right.svg" alt="" className={styles.arrowRight} />
+                <img src="/icons/seat-arrow-mobile.svg" alt="" className={styles.arrowMobile} />
                 <img src="/icons/seat-ring-green.svg" alt="" className={styles.ringGreen} />
                 <img src="/icons/seat-ring-yellow.svg" alt="" className={styles.ringYellow} />
                 <div className={styles.donutCenter}>

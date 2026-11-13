@@ -8,6 +8,7 @@ export const DEPARTMENTS = {
     highlight: 'Management',
     subtitle: 'Advancing agricultural productivity through sustainable crop production and soil management techniques.',
     hero: img('crop-management', 'hero'),
+    heroMobile: '/images/mobile/crop-management-hero.webp',
     overviewTitle: 'Pioneering Excellence in Crop Management',
     overview:
       'The Department of Crop Management focuses on optimizing crop yields while preserving environmental integrity. We train students in modern agronomic practices, soil science, and sustainable farming systems.',
@@ -48,7 +49,7 @@ export const DEPARTMENTS = {
         title: 'Agriculture Engineering',
         image: img('crop-management', 'agri-engineering'),
         text: [
-          'The Department of Agriculture Engineering plays a vital role in integrating engineering principles with agricultural sciences to achieve sustainable, climate-resilient, and technology-driven farming systems. The department focuses on developing skilled graduates capable of addressing modern agricultural challenges through innovation, mechanization, resource conservation, and eco-friendly technologies.',
+          'The Department of AgricultureEngineering plays a vital role in integrating engineering principles with agricultural sciences to achieve sustainable, climate-resilient, and technology-driven farming systems. The department focuses on developing skilled graduates capable of addressing modern agricultural challenges through innovation, mechanization, resource conservation, and eco-friendly technologies.',
           'The curriculum is designed to blend theoretical knowledge, practical exposure, and field-based learning, enabling students to meet the demands of precision agriculture, smart farming, and sustainable rural development.',
         ],
       },
@@ -64,6 +65,7 @@ export const DEPARTMENTS = {
     highlight: 'Improvement',
     subtitle: 'Developing superior crop varieties through classical breeding and modern biotechnology.',
     hero: img('crop-improvement', 'hero'),
+    heroMobile: '/images/mobile/crop-improvement-hero.webp',
     overviewTitle: 'Pioneering Excellence in Crop Improvement',
     overview:
       'The Department of Crop Improvement integrates genetics, plant breeding, and biotechnology to develop high-yielding, disease-resistant, and climate-resilient crop varieties.',
@@ -129,7 +131,7 @@ export const DEPARTMENTS = {
       {
         title: 'Nematology',
         image: img('crop-protection', 'nematology'),
-        text: ['The Department of Nematology focuses on the study of nematode morphology, taxonomy, biology and life cycles, with special emphasis on plant-parasitic nematodes.'],
+        text: ['The Department of Nematology focuses on the study of nematode morphology, taxonomy, biology and life cycles, with special emphasis on plant-parasitic nematodes. The Department of Nematology focuses on the study of nematode morphology, taxonomy, biology and life cycles, with special emphasis on plant-parasitic nematodes.'],
       },
     ],
   },
@@ -138,6 +140,7 @@ export const DEPARTMENTS = {
     highlight: 'Sciences',
     subtitle: 'Bridging the gap between agricultural technology and farming communities.',
     hero: img('social-sciences', 'hero'),
+    heroMobile: '/images/mobile/social-sciences-hero.webp',
     overviewTitle: 'Pioneering Excellence in Social Sciences',
     overview:
       'The Department of Social Sciences encompasses Agricultural Economics and Agricultural Extension. We focus on technology transfer, rural development, and farm business management.',

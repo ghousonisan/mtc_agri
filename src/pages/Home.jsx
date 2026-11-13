@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Button from '../components/Button'
 import CtaBanner from '../components/CtaBanner'
+import NewsTicker from '../components/NewsTicker'
+import { LATEST_NEWS } from '../data/news'
 import SectionHeading from '../components/SectionHeading'
-import ApplyButton from '../components/ApplyButton'
+// import ApplyButton from '../components/ApplyButton'
 import styles from './styles/home.module.css'
 
 const STATS = [
@@ -49,34 +51,29 @@ const CAMPUS = [
   { image: '/images/home/campus-cafeteria.webp', label: 'Cafeteria' },
 ]
 
-// Desktop (w × h on a 1280 row) and mobile (mw × mh on a 343 row) sizes from the Figma frames;
-// `mo` is the mobile order, which differs slightly from desktop.
-const GALLERY = [
-  { n: 1, w: 440, h: 260, mw: 180, mh: 140, mo: 1 },
-  { n: 2, w: 300, h: 260, mw: 151, mh: 140, mo: 2 },
-  { n: 3, w: 240, h: 260, mw: 151, mh: 140, mo: 3 },
-  { n: 4, w: 240, h: 260, mw: 180, mh: 140, mo: 4 },
-  { n: 5, w: 360, h: 280, mw: 343, mh: 120, mo: 5 },
-  { n: 6, w: 520, h: 280, mw: 343, mh: 140, mo: 6 },
-  { n: 7, w: 360, h: 280, mw: 140, mh: 160, mo: 7 },
-  { n: 8, w: 240, h: 240, mw: 191, mh: 160, mo: 8 },
-  { n: 9, w: 240, h: 240, mw: 190, mh: 160, mo: 9 },
-  { n: 10, w: 500, h: 240, mw: 343, mh: 160, mo: 11 },
-  { n: 11, w: 240, h: 240, mw: 141, mh: 160, mo: 10 },
+// Gallery photos with their Figma sizes (w × h, desktop), grouped into the three rows of the design.
+// Rows 1 and 3 scroll to the left and row 2 to the right, each at a steady `speed` (px/s) however many photos it holds.
+const GALLERY_ROWS = [
+  { dir: 'left', speed: 32.5, photos: [{ n: 1, w: 440, h: 260 }, { n: 2, w: 300, h: 260 }, { n: 3, w: 240, h: 260 }, { n: 4, w: 240, h: 260 }, { n: 12, w: 440, h: 260 }, { n: 13, w: 360, h: 260 }, { n: 14, w: 440, h: 260 }] },
+  { dir: 'right', speed: 29.5, photos: [{ n: 5, w: 360, h: 280 }, { n: 6, w: 520, h: 280 }, { n: 7, w: 360, h: 280 }, { n: 15, w: 474, h: 280 }, { n: 16, w: 360, h: 280 }, { n: 17, w: 520, h: 280 }] },
+  { dir: 'left', speed: 27, photos: [{ n: 8, w: 240, h: 240 }, { n: 9, w: 240, h: 240 }, { n: 10, w: 500, h: 240 }, { n: 11, w: 240, h: 240 }, { n: 18, w: 309, h: 240 }, { n: 19, w: 320, h: 240 }, { n: 20, w: 300, h: 240 }, { n: 21, w: 300, h: 240 }, { n: 22, w: 300, h: 240 }] },
 ]
+
+// One loop is the width of a single set of photos plus its gaps.
+const loopSeconds = (row) => (row.photos.reduce((sum, g) => sum + g.w + 20, 0) / row.speed).toFixed(1)
 
 const REVIEWS = [
   {
     quote:
       'MTCA provided me with the perfect balance of academic learning and practical exposure. The research farm, laboratory sessions, and supportive faculty helped me build a strong foundation for my career in agriculture.',
-    name: 'M. Pradeep (2020-24)',
+    name: 'M.Pradeep (2020-24)',
     program: 'B.Sc. (Hons.) Agriculture',
     avatar: '/images/home/avatar-1.webp',
   },
   {
     quote:
       'The hands-on training and field visits gave me valuable industry exposure. The faculty members were always approachable and encouraged us to participate in research and innovation activities.',
-    name: 'M. Swasthika (2021-25)',
+    name: 'M.Swasthika (2021-25)',
     program: 'B.Sc. (Hons.) Agriculture',
     avatar: '/images/home/avatar-2.webp',
   },
@@ -90,14 +87,14 @@ const REVIEWS = [
   {
     quote:
       'From modern laboratories to educational tours, every experience at MTCA helped me gain confidence and develop both technical and professional skills.',
-    name: 'PT. Monica (2017-21)',
+    name: 'PT. Monica (20217-21)',
     program: 'Alumni',
     avatar: '/images/home/avatar-4.webp',
   },
   {
     quote:
       'MTCA shaped my career through practical training, internships, and industry exposure. I am proud to be a part of this institution.',
-    name: 'S. Vinothkumar (2017-21)',
+    name: 'S.Vinothkumar (2017-21)',
     program: 'Alumni',
     avatar: '/images/home/avatar-5.webp',
   },
@@ -163,6 +160,35 @@ function FaqItem({ q, a, open, onToggle, id }) {
   )
 }
 
+// Campus photos that cross-fade behind the hero text.
+const SLIDES = [1, 2, 3, 4, 5, 6, 8, 18, 19].map((n) => `/images/home/slides/slide-${n}.webp`)
+const SLIDE_INTERVAL = 5000
+
+function HeroSlides() {
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setActive((a) => (a + 1) % SLIDES.length), SLIDE_INTERVAL)
+    return () => clearInterval(t)
+  }, [])
+
+  return (
+    <div className={styles.slides} aria-hidden="true">
+      {SLIDES.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          className={`${styles.heroBg} ${i === active ? styles.slideActive : ''}`}
+          fetchPriority={i === 0 ? 'high' : undefined}
+          loading={i === 0 ? undefined : 'lazy'}
+        />
+      ))}
+    </div>
+  )
+}
+
 export default function Home() {
   const [openFaq, setOpenFaq] = useState(0)
 
@@ -171,9 +197,9 @@ export default function Home() {
       {/* Hero + stats */}
       <section className={styles.heroWrap}>
         <div className={styles.hero}>
-          <img src="/images/home/hero.webp" alt="" className={styles.heroBg} fetchPriority="high" />
+          <HeroSlides />
           <div className={styles.heroShade} />
-          <div className={styles.heroContent}>
+          {/* <div className={styles.heroContent}>
             <div className={styles.heroText}>
               <h1 className={styles.heroTitle}>
                 Cultivating Knowledge, <span className={styles.highlight}>Growing Future</span> Agricultural Leaders
@@ -187,8 +213,10 @@ export default function Home() {
               <Button to="/academics/bsc-agriculture" variant="glass">Explore Programs</Button>
               <ApplyButton />
             </div>
-          </div>
+          </div> */}
         </div>
+
+        <NewsTicker items={LATEST_NEWS} />
 
         <div className={styles.stats} data-reveal="zoom">
           {STATS.map((s, i) => (
@@ -272,7 +300,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <img src="/images/home/why.webp" alt="Students in the field" className={styles.whyImg} loading="lazy" data-reveal="right" />
+          <img src="/images/home/why-photo.webp" alt="Students in the field" className={styles.whyImg} loading="lazy" data-reveal="right" />
         </div>
       </section>
 
@@ -299,16 +327,25 @@ export default function Home() {
           subtitle="Explore moments that reflect our vibrant campus life, achievements and community spirit."
         />
         <div className={styles.gallery}>
-          {GALLERY.map((g) => (
-            <img
-              key={g.n}
-              src={`/images/home/gallery-${g.n}.webp`}
-              alt=""
-              loading="lazy"
-              className={styles.galleryImg}
-              data-reveal="zoom"
-              style={{ '--w': g.w, '--h': `${g.h}px`, '--mw': g.mw, '--mh': `${g.mh}px`, '--mo': g.mo }}
-            />
+          {GALLERY_ROWS.map((row) => (
+            <div key={row.dir + row.photos[0].n} className={styles.marquee}>
+              <div className={`${styles.track} ${row.dir === 'right' ? styles.trackRight : ''}`} style={{ '--dur': `${loopSeconds(row)}s` }}>
+                {[0, 1].map((copy) => (
+                  <div key={copy} className={styles.trackSet} aria-hidden={copy === 1 ? 'true' : undefined}>
+                    {row.photos.map((g) => (
+                      <img
+                        key={g.n}
+                        src={`/images/home/gallery-${g.n}.webp`}
+                        alt=""
+                        loading="lazy"
+                        className={styles.galleryImg}
+                        style={{ '--w': g.w, '--h': g.h }}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>
@@ -342,7 +379,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaBanner />
+      <CtaBanner flush />
 
       {/* FAQ */}
       <section className={`${styles.container} ${styles.section}`}>

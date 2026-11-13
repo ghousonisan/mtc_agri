@@ -15,6 +15,10 @@
   gap: 12px;
 }
 
+.list li + li {
+  margin-top: 0;
+}
+
 .overviewImg {
   width: 620px;
   height: 780px;
@@ -110,7 +114,8 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  min-width: 400px;
+  width: var(--w, 400px);
+  max-width: 100%;
   padding: 20px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 20px;
@@ -121,6 +126,7 @@
 .domain h3 {
   font-size: 20px;
   font-weight: 600;
+  line-height: 1.5;
 }
 
 .domain ul {
@@ -137,6 +143,7 @@
   align-items: baseline;
   gap: 8px;
   font-size: 16px;
+  line-height: 1.5;
 }
 
 .domain li::before {
@@ -167,32 +174,50 @@
 }
 
 @media (max-width: 768px) {
+  .compact {
+    padding-block: 20px;
+  }
+
+  .overview {
+    gap: 20px;
+  }
+
   .inner {
-    gap: 32px;
+    gap: 20px;
   }
 
   .overviewText {
-    gap: 24px;
-  }
-
-  .career img {
-    height: 240px;
+    gap: 20px;
   }
 
   .domainSection h2 {
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .domains {
-    gap: 16px;
+    gap: 20px;
   }
 
   .domain {
-    min-width: 0;
     width: 100%;
   }
 
   .ctaGap {
-    height: 40px;
+    height: 0;
+  }
+
+  /* Hero buttons: full width and stacked, the syllabus button outlined in faint white. */
+  .heroActions {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 12px;
+  }
+
+  .heroBtn {
+    width: 100%;
+  }
+
+  .syllabusBtn {
+    border: 1px solid rgba(255, 255, 255, 0.3);
   }
 }

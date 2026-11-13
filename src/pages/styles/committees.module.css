@@ -1,5 +1,6 @@
 .committees {
-  gap: 80px;
+  gap: 60px;
+  padding-bottom: 60px;
 }
 
 .committee {
@@ -24,7 +25,7 @@
   align-items: center;
   gap: 20px;
   width: 305px;
-  padding: 20px;
+  padding: 19px;
   border: 1px solid #ddd;
   border-radius: 20px;
   text-align: center;
@@ -49,6 +50,13 @@
 .info h3 {
   font-size: 18px;
   font-weight: 600;
+  line-height: 1.5;
+}
+
+.info p,
+.info a {
+  display: block;
+  line-height: 1.5;
 }
 
 .info a:hover {
@@ -57,48 +65,27 @@
 
 .badge {
   width: 100%;
+  margin-top: -4px;
   padding: 10px 24px;
+  line-height: 24px;
   border-radius: 8px;
   background: #d5e5d6;
   font-weight: 500;
   color: var(--green);
 }
 
+/* Phones show one full-width card per row, as in the mobile frames. */
 @media (max-width: 700px) {
   .committees {
-    gap: 48px;
+    gap: 40px;
+    padding-bottom: 40px;
   }
 
   .committee {
-    gap: 24px;
-  }
-
-  .members {
-    gap: 12px;
+    gap: 20px;
   }
 
   .member {
-    width: calc(50% - 6px);
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .member > img {
-    width: 88px;
-    height: 88px;
-  }
-
-  .info {
-    gap: 8px;
-    font-size: 13px;
-  }
-
-  .info h3 {
-    font-size: 14px;
-  }
-
-  .badge {
-    padding: 8px;
-    font-size: 13px;
+    width: 100%;
   }
 }

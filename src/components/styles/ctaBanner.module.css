@@ -7,13 +7,15 @@
   overflow: hidden;
 }
 
+/* Desktop: the photo is placed exactly as in the frame (55.65% wide, shifted up and left). */
 .bg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: bottom;
+  left: -1.04%;
+  top: -36.81%;
+  width: 55.65%;
+  height: 148.46%;
+  max-width: none;
+  object-fit: fill;
 }
 
 .shade {
@@ -73,20 +75,54 @@
 }
 
 @media (max-width: 768px) {
-  .cta {
-    border-radius: 24px;
+  /* 20px above and below the banner, as in the mobile frames. */
+  .wrap {
+    padding-block: 20px;
   }
 
+  /* 416px tall as in the mobile frame, with the copy and button sitting at the bottom. */
+  .cta {
+    align-items: flex-end;
+    min-height: 416px;
+    border-radius: 20px;
+  }
+
+  .bg {
+    /* The photo is wider than the banner, so object-position can't move it vertically; instead it is
+       made 15% taller and pulled up by the same amount, keeping its bottom on the banner's bottom. */
+    inset: -15% 0 0;
+    width: 100%;
+    height: 115%;
+    object-fit: cover;
+  }
+
+  .shade {
+    background: linear-gradient(to top, var(--green-dark) 37%, rgba(0, 0, 0, 0));
+  }
+
+  /* Mobile frame: centred copy, 24px SemiBold title and 16px Medium lead at normal line height. */
   .content {
-    gap: 24px;
-    padding: 32px 20px;
+    gap: 20px;
+    padding: 120px 16px 20px;
+    text-align: center;
   }
 
   .title {
-    font-size: 26px;
+    font-size: 1.5rem;
+    line-height: normal;
   }
 
   .lead {
-    font-size: 16px;
+    font-size: 1rem;
+    line-height: normal;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .actions > * {
+    width: 100%;
   }
 }

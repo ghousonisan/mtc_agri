@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import CtaBanner from '../components/CtaBanner'
 import Lightbox from '../components/Lightbox'
 import { ALBUMS, LIFE_HERO } from '../data/gallery'
 import p from './styles/page.module.css'
@@ -23,13 +22,13 @@ export default function Album() {
   }
 
   return (
-    <div className={p.page}>
-      <PageHero {...LIFE_HERO} />
+    <div className={`${p.page} ${styles.albumPage}`}>
+      <PageHero {...LIFE_HERO} image={`/images/gallery/heroes/${album.slug}.webp`} />
 
       <div className={`container ${p.section} ${styles.sections}`}>
         {album.sections.map((sec) => (
           <section key={sec.title + sec.highlight} className={styles.albumSection}>
-            <h2 className={s.title}>
+            <h2 className={`${s.title} ${s.trim}`}>
               {sec.title} {sec.highlight && <span className={p.yellow}>{sec.highlight}</span>}
             </h2>
             <div className={styles.photos}>
@@ -50,9 +49,7 @@ export default function Album() {
         ))}
       </div>
 
-      <CtaBanner />
-
-      {open && <Lightbox photos={open.photos} index={open.index} onClose={() => setOpen(null)} />}
+      {open &&<Lightbox photos={open.photos} index={open.index} onClose={() => setOpen(null)} />}
     </div>
   )
 }

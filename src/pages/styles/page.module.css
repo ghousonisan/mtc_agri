@@ -17,6 +17,7 @@
 /* A column of titled groups (e.g. faculty by department). */
 .groups {
   gap: 120px;
+  padding-bottom: 120px;
 }
 
 .group {
@@ -163,7 +164,7 @@
 
 @media (max-width: 768px) {
   .page {
-    padding-bottom: 40px;
+    padding-bottom: 0;
   }
 
   .section {
@@ -172,11 +173,12 @@
   }
 
   .groups {
-    gap: 60px;
+    gap: 40px;
+    padding-block: 20px;
   }
 
   .group {
-    gap: 24px;
+    gap: 20px;
   }
 
   .h2,

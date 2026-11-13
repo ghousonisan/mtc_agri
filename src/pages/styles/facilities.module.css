@@ -55,10 +55,11 @@
 
 @media (max-width: 768px) {
   .card {
-    height: 340px;
+    height: 420px;
+    padding: 12px;
   }
 
-  .text p {
-    font-size: 14px;
+  .card::after {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, #000 80%);
   }
 }

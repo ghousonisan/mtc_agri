@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import useScrollLock from '../hooks/useScrollLock'
 import styles from './styles/lightbox.module.css'
 
 // Full-screen photo viewer with keyboard navigation (Esc, ←, →).
 export default function Lightbox({ photos, index, onClose }) {
   const [i, setI] = useState(index)
   const go = (d) => setI((cur) => (cur + d + photos.length) % photos.length)
+  useScrollLock()
 
   useEffect(() => {
     const onKey = (e) => {
@@ -13,11 +15,8 @@ export default function Lightbox({ photos, index, onClose }) {
       if (e.key === 'ArrowLeft') setI((cur) => (cur - 1 + photos.length) % photos.length)
     }
     document.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
     }
   }, [photos.length, onClose])
 

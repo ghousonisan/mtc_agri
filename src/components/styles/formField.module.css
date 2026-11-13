@@ -1,0 +1,19 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Doubled class so the red border wins over each form's own input and :focus border rules. */
+.field.field input[aria-invalid='true'],
+.field.field input[aria-invalid='true']:focus {
+  border-color: #c62828;
+}
+
+.warning {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #c62828;
+}

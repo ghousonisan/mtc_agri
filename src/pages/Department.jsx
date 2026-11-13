@@ -10,7 +10,7 @@ export default function Department({ department }) {
 
   return (
     <div className={p.page}>
-      <PageHero image={d.hero} title={d.title} highlight={d.highlight} subtitle={d.subtitle} />
+      <PageHero mobileImage={d.heroMobile} textWidth={620} image={d.hero} title={d.title} highlight={d.highlight} subtitle={d.subtitle} />
 
       <div className={`container ${styles.content}`}>
         <section className={styles.head} data-reveal="up">

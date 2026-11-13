@@ -1,10 +1,10 @@
 import Button from './Button'
-import ApplyButton from './ApplyButton'
 import styles from './styles/ctaBanner.module.css'
 
-export default function CtaBanner() {
+// `flush` drops the mobile padding for pages (like Home) whose own section gap already spaces the banner.
+export default function CtaBanner({ flush = false }) {
   return (
-    <section className="container">
+    <section className={`container ${flush ? '' : styles.wrap}`}>
       <div className={styles.cta} data-reveal="zoom">
         <img src="/images/home/cta-bg.webp" alt="" className={styles.bg} loading="lazy" />
         <div className={styles.shade} />
@@ -18,8 +18,7 @@ export default function CtaBanner() {
             </p>
           </div>
           <div className={styles.actions}>
-            <ApplyButton />
-            <Button to="/contact" variant="glass" iconLeft="/icons/phone.svg">Contact for Admissions</Button>
+            <Button to="/contact" iconLeft="/icons/phone.svg">Contact for Admissions</Button>
           </div>
         </div>
       </div>

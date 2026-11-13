@@ -32,7 +32,7 @@ const SCHEMES = [
   },
 ]
 
-const COLUMNS = ['Name & Year of the Scholarship', 'Post Matric Scholarship', 'Pudumai Penn & Tamizh Pudhalvan Scheme', 'First Graduation']
+const COLUMNS = ['Name & Year of the Scholarship', 'Post Martic Scholarship', 'Pudumai Penn & Tamizh Pudhalvan Scheme', 'First Graduation']
 const TONES = ['green', 'pink', 'blue', 'gold']
 const ROWS = [
   ['2021 - 2022', 242, 11, 142],
@@ -44,15 +44,15 @@ const ROWS = [
 
 export default function Scholarships() {
   return (
-    <div className={p.page}>
-      <PageHero
+    <div className={`${p.page} ${styles.page}`}>
+      <PageHero mobileImage="/images/mobile/scholarships-hero.webp" textWidth={802}
         image="/images/scholarships/hero.webp"
         title="Scholarships & Financial"
         highlight="Assistance"
         subtitle="We are committed to making quality agricultural education accessible by facilitating various government of tamilnadu scholarship schemes and financial assistance programs for eligible and deserving students."
       />
 
-      <section className={`container ${p.section}`} style={{ paddingBottom: 40 }}>
+      <section className={`container ${p.section} ${styles.programs}`}>
         <h2 className={s.title}>Our Scholarship <span className={p.yellow}>Programs</span></h2>
         <div className={styles.schemes}>
           {SCHEMES.map((sc) => (
@@ -70,7 +70,7 @@ export default function Scholarships() {
         </div>
       </section>
 
-      <section className={`container ${p.section}`} style={{ paddingTop: 40 }}>
+      <section className={`container ${p.section} ${styles.benefited}`}>
         <h2 className={s.title}>Students Benefited Under <span className={p.yellow}>Various Scholarships</span></h2>
         <div className={styles.tableWrap}>
           <table className={styles.table}>
