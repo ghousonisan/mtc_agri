@@ -35,9 +35,25 @@ function ScrollToTop() {
   return null
 }
 
+const SITE_URL = 'https://www.motherterasaagricollege.com'
+
+// Keeps the canonical <link> in <head> pointing at the current page's preferred URL.
+function useCanonical(pathname) {
+  useEffect(() => {
+    let link = document.head.querySelector('link[rel="canonical"]')
+    if (!link) {
+      link = document.createElement('link')
+      link.rel = 'canonical'
+      document.head.appendChild(link)
+    }
+    link.href = SITE_URL + (pathname === '/' ? '/' : pathname.replace(/\/+$/, ''))
+  }, [pathname])
+}
+
 function Layout() {
   const { pathname } = useLocation()
   useScrollReveal(pathname)
+  useCanonical(pathname)
 
   return (
     <>

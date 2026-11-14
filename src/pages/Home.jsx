@@ -199,6 +199,12 @@ export default function Home() {
         <div className={styles.hero}>
           <HeroSlides />
           <div className={styles.heroShade} />
+          <div className="sr-only">
+            <h1>Mother Terasa College of Agriculture – Best Agriculture College in Tamil Nadu</h1>
+            <h2>Building Future Agricultural Professionals at Mother Terasa College of Agriculture, Pudukkottai</h2>
+            <h3>Explore Agriculture Courses and Practical Learning Opportunities at MTC</h3>
+            <h4>Gain Hands-On Agricultural Training and Knowledge of Modern Farming Practices</h4>
+          </div>
           {/* <div className={styles.heroContent}>
             <div className={styles.heroText}>
               <h1 className={styles.heroTitle}>
