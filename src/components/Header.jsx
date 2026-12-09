@@ -13,6 +13,9 @@ function isSectionActive(item, pathname) {
   return pathname.startsWith(item.to)
 }
 
+// Pages with their own detail pages beneath them (Gallery › album), where the menu item stays active.
+const hasSubPages = (to) => to === '/life/gallery'
+
 export default function Header() {
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -20,6 +23,8 @@ export default function Header() {
   // Nested group inside the expanded section (Academics › Courses Offered), collapsed until tapped.
   const [expandedGroup, setExpandedGroup] = useState(null)
   const headerRef = useRef(null)
+  // Desktop dropdown dismissed by a click; it stays hidden until the pointer leaves that nav item.
+  const [closedDropdown, setClosedDropdown] = useState(null)
   useScrollLock(menuOpen)
 
   // Publish the header's live height as --header-h so heroes can fill the rest of the screen.
@@ -38,6 +43,13 @@ export default function Header() {
       setExpanded(null)
       setExpandedGroup(null)
     }
+  }
+
+  const closeDropdown = (label) => (e) => {
+    const link = e.target.closest('a')
+    if (!link) return
+    link.blur()
+    setClosedDropdown(label)
   }
 
   return (
@@ -65,7 +77,11 @@ export default function Header() {
       <nav className={styles.desktopNav} aria-label="Primary">
         <ul className={styles.navList}>
           {NAV_ITEMS.filter((item) => item.to !== '/contact').map((item) => (
-            <li key={item.label} className={styles.navItem}>
+            <li
+              key={item.label}
+              className={`${styles.navItem} ${closedDropdown === item.label ? styles.dropdownClosed : ''}`}
+              onMouseLeave={() => setClosedDropdown(null)}
+            >
               <Link
                 to={item.to}
                 className={`${styles.navLink} ${isSectionActive(item, pathname) ? styles.active : ''}`}
@@ -75,7 +91,7 @@ export default function Header() {
                 {item.children && <span className={styles.navChevron} aria-hidden="true" />}
               </Link>
               {item.children && (
-                <div className={styles.dropdown}>
+                <div className={styles.dropdown} onClick={closeDropdown(item.label)}>
                   {item.children.map((child) =>
                     child.children ? (
                       // Sub-menu: its own panel opens to the right, top-aligned with the dropdown (Figma "Courses offered").
@@ -104,7 +120,7 @@ export default function Header() {
                       <NavLink
                         key={child.to}
                         to={child.to}
-                        end
+                        end={!hasSubPages(child.to)}
                         className={({ isActive }) => `${styles.dropdownLink} ${isActive ? styles.dropdownActive : ''}`}
                       >
                         {child.label}
@@ -171,7 +187,7 @@ export default function Header() {
                             ))}
                         </div>
                       ) : (
-                        <NavLink key={child.to} to={child.to} end className={styles.mobileSubLink}>
+                        <NavLink key={child.to} to={child.to} end={!hasSubPages(child.to)} className={styles.mobileSubLink}>
                           {child.label}
                         </NavLink>
                       ),

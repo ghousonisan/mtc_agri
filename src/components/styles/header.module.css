@@ -192,6 +192,13 @@
   transform: translateX(0);
 }
 
+/* Hide the dropdown (and any sub-menu) right after one of its links is clicked. */
+.navItem.dropdownClosed .dropdown,
+.navItem.dropdownClosed .subDropdown {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .applyBtn {
   padding: 10px 12px;
   border-radius: 8px;

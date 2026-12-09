@@ -19,6 +19,7 @@ export const GALLERY_YEARS = ['2026', '2025', '2024']
 const section = (title, highlight, dir, count) => ({ title, highlight, photos: photos(dir, count) })
 
 export const ALBUMS = [
+  album('freshers', 'Freshers', [section('Fresher’s Day', '2026', 'freshers', 15)], ['2026']),
   album('pongal', 'Pongal Celebration', [section('Pongal Celebration', '2026', 'pongal', 12)], ['2026']),
   album('christmas', 'Christmas Celebration', [section('Christmas Celebration', '2026', 'christmas', 9)], ['2026']),
   album('kisan-diwas', 'Kisan Diwas - National Farmers Day', [section('Kisan Diwas – National', 'Farmers Day', 'kisan-diwas', 9)]),

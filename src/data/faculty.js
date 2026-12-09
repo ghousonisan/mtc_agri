@@ -10,7 +10,9 @@ export const FACULTY = [
       f('selvam', 'Dr. Selvam R, Ph.D.', 'Assistant Professor (SS&AC)'),
       f('sankar', 'Dr. Sankar T, Ph.D.', 'Assistant Professor (AGR)'),
       f('suganyaa', 'Dr. Suganyaa B', 'Assistant Professor (CRP)'),
-      f('kathirvel', 'Er. Kathirvel S J', 'Dept. of Agriculture Engineering'),
+      f('kathirvel', 'Er. Kathirvel S J, B.E.,', 'Assistant Professor (AGR)'),
+      f('raguramakrishnan', 'Dr. M. Raguramakrishnan, Ph.D', 'Asst. Prof (Agronomy)'),
+      f('madhupriyaa', 'Dr. D. Madhupriyaa, Ph.D', 'Asst. Prof (SS&AC)'),
     ],
   },
   {
@@ -37,8 +39,8 @@ export const FACULTY = [
     key: 'horticulture',
     members: [
       f('sivasakthi', 'Dr. Sivasakthi T, Ph.D.', 'Associate Professor (FSN) & HOD'),
-      f('keerthana', 'Ms. Keerthana J, M.Sc.', 'Assistant Professor (Environmental Sciences (pH & EC))'),
-      f('kalaiselvan', 'Dr. Kalaiselvan S, Ph.D.', 'Assistant Professor (Horti.)'),
+      f('keerthana', 'Ms. Keerthana J, M.Sc.', 'Assistant Professor (Horti)'),
+      f('kalaiselvan', 'Dr. Kalaiselvan S, Ph.D.', 'Assistant Professor (Horti)'),
       f('sharvesh', 'Dr. Sharvesh S, Ph.D.', 'Assistant Professor (Horti)'),
     ],
   },

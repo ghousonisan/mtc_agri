@@ -9,11 +9,18 @@ const img = (slug) => `/images/news/${slug}.webp`
 // `album` links an event to its photo album; `href` points at a downloadable notice
 // (drop the PDFs into public/documents/news/).
 const POSTS = [
-  // No picture yet - uncomment and set `image` once available
-  // {
-  //   type: 'Events', date: '28.09.2026', title: 'Student Awareness Programme on Anti-Drug Abuse, Anti-Ragging and Road Safety', image: img('awareness-programme-2026'),
-  //   text: 'A student awareness programme on Anti-Drug Abuse, Anti-Ragging and Road Safety was conducted for I Year B.Sc. (Hons.) Agriculture and Horticulture students. Mr. Sattanathan, Inspector of Police, Illuppur, addressed the students on preventing drug abuse, keeping the campus ragging-free, and road safety practices such as wearing helmets, avoiding triple riding and refraining from footboard travel. Dr. Johnny Subakar Ivin welcomed the dignitaries and Mr. L. Kanagaraj, NSS Coordinator, proposed the vote of thanks.',
-  // },
+  {
+    type: 'Events', date: '24.11.2026', title: 'Fresher’s Day 2K26', image: img('freshers'), alt: 'Fresher’s Day 2K26 stage and audience',
+    album: 'freshers',
+  },
+  {
+    type: 'Events', date: '28.09.2026', title: 'Student Awareness Programme on Anti-Drug Abuse, Anti-Ragging and Road Safety', image: img('anti-ragging-awareness'), alt: 'Anti-Ragging Awareness Programme for first-year students with police officials',
+    text: 'A student awareness programme on Anti-Drug Abuse, Anti-Ragging and Road Safety was conducted for I Year B.Sc. (Hons.) Agriculture and Horticulture students. Mr. Sattanathan, Inspector of Police, Illuppur, addressed the students on preventing drug abuse, keeping the campus ragging-free, and road safety practices such as wearing helmets, avoiding triple riding and refraining from footboard travel. Dr. Johnny Subakar Ivin welcomed the dignitaries and Mr. L. Kanagaraj, NSS Coordinator, proposed the vote of thanks.',
+  },
+  {
+    type: 'Events', date: 'September 2026', title: 'Drug Abuse Prevention and Child Protection Awareness Programme', image: img('anti-drug-child-protection'), alt: 'Dignitaries releasing Nasha Mukt Bharat Abhiyaan awareness posters on drug abuse and child protection',
+    text: 'Mother Terasa College of Agriculture & Horticulture and Mother Terasa College of Engineering and Technology jointly organised an awareness programme on Drug Abuse Prevention and Child Protection under the Nasha Mukt Bharat Abhiyaan. Officials from the Department of Child Welfare and Social Services, police personnel and faculty members released awareness posters on the dangers of tobacco use and ways to stay healthy, and shared the counselling helpline 14416 with students.',
+  },
   {
     type: 'News', date: 'September 2026', title: 'CM Trophy Volleyball Tournament – First Place', image: '/images/news/cm-trophy.webp', alt: 'CM Trophy Volleyball Tournament winning team',
     text: 'Our students secured First Place in the Pudukkottai District-Level CM Trophy Volleyball Tournament. The team comprised A. Vinya, S. Brajitha, M. Deepika, U. Dharmitha, S. Yazhini, K. Jayalakshmi, N. Jamuna, G. Nivanjalin, S. Nandhini, M. Durga, A. Visvakeerthika, C. Jayasri and T. Sri Nikitha. M. Durga, A. Visvakeerthika, C. Jayasri and T. Sri Nikitha were selected to represent Pudukkottai District at the State-Level tournament. The college congratulates all participants and wishes the selected students great success.',

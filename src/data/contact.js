@@ -3,7 +3,7 @@ export const CONTACT = {
   affiliation: '(Affiliated to Tamil Nadu Agricultural University)',
   address: 'Mettusalai, Illupur (Po), Pudukkottai, Tamil Nadu - 622102.',
   email: 'deanmtca@tnau.ac.in',
-  phones: ['+91 94433 72141', '+91 94423 62856', '+91 93452 55406'],
+  phones: ['+91 94434 72151', '+91 94423 62856', '+91 93452 55406'],
   mapQuery: 'Mother Teresa Group of Institutions, Mettusalai, Illupur, Pudukkottai, Tamil Nadu 622102',
 }
 
