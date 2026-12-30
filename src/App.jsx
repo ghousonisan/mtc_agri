@@ -1,31 +1,33 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
-import About from './pages/About'
-import Faculty from './pages/Faculty'
-import Program from './pages/Program'
-import Admission from './pages/Admission'
-import AcademicCalendar from './pages/AcademicCalendar'
-import ExamCell from './pages/ExamCell'
-import Scholarships from './pages/Scholarships'
-import Placement from './pages/Placement'
-import ELearning from './pages/ELearning'
-import Department from './pages/Department'
-import Facilities from './pages/Facilities'
-import Farm from './pages/Farm'
-import News from './pages/News'
-import Gallery from './pages/Gallery'
-import Album from './pages/Album'
-import Tours from './pages/Tours'
-import Committees from './pages/Committees'
-import Iqac from './pages/Iqac'
-import Contact from './pages/Contact'
-import Legal from './pages/Legal'
+const About = lazy(() => import('./pages/About'))
+const Faculty = lazy(() => import('./pages/Faculty'))
+const Program = lazy(() => import('./pages/Program'))
+const Admission = lazy(() => import('./pages/Admission'))
+const AcademicCalendar = lazy(() => import('./pages/AcademicCalendar'))
+const ExamCell = lazy(() => import('./pages/ExamCell'))
+const Scholarships = lazy(() => import('./pages/Scholarships'))
+const Placement = lazy(() => import('./pages/Placement'))
+const ELearning = lazy(() => import('./pages/ELearning'))
+const Department = lazy(() => import('./pages/Department'))
+const Facilities = lazy(() => import('./pages/Facilities'))
+const Farm = lazy(() => import('./pages/Farm'))
+const News = lazy(() => import('./pages/News'))
+const Gallery = lazy(() => import('./pages/Gallery'))
+const Album = lazy(() => import('./pages/Album'))
+const Tours = lazy(() => import('./pages/Tours'))
+const Committees = lazy(() => import('./pages/Committees'))
+const Iqac = lazy(() => import('./pages/Iqac'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Legal = lazy(() => import('./pages/Legal'))
 import ApplyProvider from './components/ApplyModal'
 import useScrollReveal from './hooks/useScrollReveal'
+import { SEO, albumSeo } from './data/seo'
+import { ALBUMS } from './data/gallery'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -37,9 +39,23 @@ function ScrollToTop() {
 
 const SITE_URL = 'https://www.motherterasaagricollege.com'
 
-// Keeps the canonical <link> in <head> pointing at the current page's preferred URL.
+// Keeps the canonical <link>, <title> and meta description in <head> in step with the current page.
 function useCanonical(pathname) {
   useEffect(() => {
+    const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
+    const slug = path.startsWith('/life/gallery/') ? path.split('/')[3] : null
+    const album = slug && ALBUMS.find((a) => a.slug === slug)
+    const meta = SEO[path] || (album && albumSeo(album.label))
+    if (meta) {
+      document.title = meta.title
+      let desc = document.head.querySelector('meta[name="description"]')
+      if (!desc) {
+        desc = document.createElement('meta')
+        desc.name = 'description'
+        document.head.appendChild(desc)
+      }
+      desc.content = meta.description
+    }
     let link = document.head.querySelector('link[rel="canonical"]')
     if (!link) {
       link = document.createElement('link')
@@ -47,6 +63,8 @@ function useCanonical(pathname) {
       document.head.appendChild(link)
     }
     link.href = SITE_URL + (pathname === '/' ? '/' : pathname.replace(/\/+$/, ''))
+    // Tell Google Tag Manager about this in-app page change (the browser doesn't reload on navigation).
+    window.dataLayer?.push({ event: 'virtual_pageview', page_path: path, page_title: document.title })
   }, [pathname])
 }
 
@@ -60,7 +78,9 @@ function Layout() {
       <ScrollToTop />
       <Header />
       <main key={pathname}>
-        <Outlet />
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </>

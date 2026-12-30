@@ -36,7 +36,9 @@ export default function Gallery() {
         <div className={styles.albums}>
           {albums.map((a) => (
             <Link key={a.slug} to={albumPath(a.slug)} className={styles.album} data-reveal="up">
-              <img src={a.cover} alt="" loading="lazy" />
+              <span className={styles.cover}>
+                <img src={a.cover} alt={`${a.label} photo album`} loading="lazy" />
+              </span>
               <div className={styles.albumMeta}>
                 <span>{a.label}</span>
                 <span className={styles.count}>

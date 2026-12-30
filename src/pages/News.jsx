@@ -10,6 +10,9 @@ const img = (slug) => `/images/news/${slug}.webp`
 // (drop the PDFs into public/documents/news/).
 const POSTS = [
   {
+    type: 'Events', date: '22.12.2026', title: 'State Level Stakeholders Meeting on Natural Farming', image: img('natural-farming'), alt: 'State Level Stakeholders Meeting on Natural Farming poster, 22.12.2026, MTCA Auditorium', fit: 'contain',
+  },
+  {
     type: 'Events', date: '24.11.2026', title: 'Fresher’s Day 2K26', image: img('freshers'), alt: 'Fresher’s Day 2K26 stage and audience',
     album: 'freshers',
   },
@@ -114,7 +117,7 @@ export default function News() {
       <section className={`container ${styles.list}`}>
         {POSTS.map((post) => (
           <article key={post.title} className={styles.post}>
-            <img src={post.image} alt={post.alt || ''} className={styles.image} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none' }} />
+            <img src={post.image} alt={post.alt || ''} className={`${styles.image} ${post.fit === 'contain' ? styles.imageContain : ''}`} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none' }} />
             <div className={styles.body}>
               <div className={styles.text}>
                 <p className={styles.meta}>{post.type} | {post.date}</p>

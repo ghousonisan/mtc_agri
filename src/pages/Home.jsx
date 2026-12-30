@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Button from '../components/Button'
 import CtaBanner from '../components/CtaBanner'
 import NewsTicker from '../components/NewsTicker'
+import HomePopup from '../components/HomePopup'
 import { LATEST_NEWS } from '../data/news'
 import SectionHeading from '../components/SectionHeading'
 // import ApplyButton from '../components/ApplyButton'
@@ -179,7 +180,7 @@ function HeroSlides() {
         <img
           key={src}
           src={src}
-          alt=""
+          alt="Mother Terasa College of Agriculture campus"
           className={`${styles.heroBg} ${i === active ? styles.slideActive : ''}`}
           fetchPriority={i === 0 ? 'high' : undefined}
           loading={i === 0 ? undefined : 'lazy'}
@@ -194,6 +195,7 @@ export default function Home() {
 
   return (
     <div className={styles.page}>
+      <HomePopup />
       {/* Hero + stats */}
       <section className={styles.heroWrap}>
         <div className={styles.hero}>
@@ -274,7 +276,7 @@ export default function Home() {
         <div className={styles.programs}>
           {PROGRAMS.map((p) => (
             <article key={p.title} className={styles.programCard}>
-              <img src={p.image} alt="" className={styles.programImg} loading="lazy" />
+              <img src={p.image} alt={`${p.title} at Mother Terasa College of Agriculture`} className={styles.programImg} loading="lazy" />
               <div className={styles.programBody}>
                 <div className={styles.programText}>
                   <p className={styles.programEyebrow}>Undergraduate</p>
@@ -319,7 +321,7 @@ export default function Home() {
         <div className={styles.campus}>
           {CAMPUS.map((c) => (
             <div key={c.label} className={styles.campusCard} data-reveal="zoom">
-              <img src={c.image} alt="" loading="lazy" />
+              <img src={c.image} alt={`${c.label} at Mother Terasa College of Agriculture`} loading="lazy" />
               <span>{c.label}</span>
             </div>
           ))}
@@ -342,7 +344,7 @@ export default function Home() {
                       <img
                         key={g.n}
                         src={`/images/home/gallery-${g.n}.webp`}
-                        alt=""
+                        alt={`Mother Terasa College of Agriculture campus gallery photo ${g.n}`}
                         loading="lazy"
                         className={styles.galleryImg}
                         style={{ '--w': g.w, '--h': g.h }}
@@ -373,7 +375,7 @@ export default function Home() {
               <figcaption className={styles.reviewFoot}>
                 <img src="/icons/review-line.svg" alt="" className={styles.reviewLine} />
                 <div className={styles.reviewer}>
-                  <img src={r.avatar} alt="" width="48" height="48" />
+                  <img src={r.avatar} alt={r.name} width="48" height="48" />
                   <div>
                     <p className={styles.reviewerName}>{r.name}</p>
                     <p className={styles.reviewerProgram}>{r.program}</p>

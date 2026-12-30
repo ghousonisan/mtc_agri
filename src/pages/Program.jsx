@@ -38,7 +38,7 @@ export default function Program({ program }) {
               </ul>
             </div>
           </div>
-          <img src={d.overviewImage} alt="" className={`${p.splitImg} ${styles.overviewImg}`} data-reveal="zoom" />
+          <img src={d.overviewImage} alt={`${d.title} ${d.highlight} students at Mother Terasa College of Agriculture`} className={`${p.splitImg} ${styles.overviewImg}`} data-reveal="zoom" />
         </div>
       </section>
 
@@ -65,7 +65,7 @@ export default function Program({ program }) {
         <div className={`${p.grid2} ${styles.careers}`}>
           {d.careers.map((c) => (
             <article key={c.title} className={styles.career}>
-              <img src={c.image} alt="" loading="lazy" />
+              <img src={c.image} alt={c.title} loading="lazy" />
               <h3 className={styles.methodTitle}>{c.title}</h3>
               <p className={styles.methodText}>{c.text}</p>
             </article>

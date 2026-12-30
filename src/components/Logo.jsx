@@ -7,7 +7,7 @@ export const AFFILIATION = 'Affiliated to the Tamil Nadu Agricultural University
 export default function Logo({ variant = 'header' }) {
   return (
     <Link to="/" className={`${styles.logo} ${styles[variant]}`} aria-label="Mother Terasa College of Agriculture and Horticulture — home">
-      <img src="/images/logo.webp" alt="" className={styles.mark} width="80" height="80" />
+      <img src="/images/logo.webp" alt="Mother Terasa College of Agriculture logo" className={styles.mark} width="80" height="80" />
       <span className={styles.text}>
         <span className={styles.name}>
           {[...NAME].map((ch, i) => <span key={i}>{ch}</span>)}

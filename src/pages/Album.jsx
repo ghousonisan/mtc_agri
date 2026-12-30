@@ -23,7 +23,7 @@ export default function Album() {
 
   return (
     <div className={`${p.page} ${styles.albumPage}`}>
-      <PageHero {...LIFE_HERO} image={`/images/gallery/heroes/${album.slug}.webp`} />
+      <PageHero {...LIFE_HERO} image={`/images/gallery/heroes/${album.slug}.webp`} imagePosition={album.heroPosition} />
 
       <div className={`container ${p.section} ${styles.sections}`}>
         {album.sections.map((sec) => (
@@ -41,7 +41,7 @@ export default function Album() {
                   onClick={() => setOpen({ photos: sec.photos, index: i })}
                   aria-label={`Open photo ${i + 1}`}
                 >
-                  <img src={src} alt="" loading="lazy" />
+                  <img src={src} alt={`${album.label} photo ${i + 1}`} loading="lazy" style={album.photoPosition ? { objectPosition: album.photoPosition } : undefined} />
                 </button>
               ))}
             </div>

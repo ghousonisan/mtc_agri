@@ -4,12 +4,16 @@ const photos = (dir, count) =>
   Array.from({ length: count }, (_, i) => `/images/gallery/${dir}/${String(i + 1).padStart(2, '0')}.webp`)
 
 // `years` are the years an album's photos come from; they drive the year filter on the gallery index.
-const album = (slug, label, sections, years = []) => ({
+// `heroPosition` (CSS object-position) nudges which part of the banner photo shows, e.g. 'center 75%'.
+// `photoPosition` does the same for the photo thumbnails inside the album page, e.g. 'center 40%'.
+const album = (slug, label, sections, years = [], heroPosition, photoPosition) => ({
   slug,
   label,
   cover: `/images/gallery/covers/${slug}.webp`,
   sections,
   years,
+  heroPosition,
+  photoPosition,
   count: sections.reduce((n, s) => n + s.photos.length, 0),
 })
 
@@ -19,6 +23,7 @@ export const GALLERY_YEARS = ['2026', '2025', '2024']
 const section = (title, highlight, dir, count) => ({ title, highlight, photos: photos(dir, count) })
 
 export const ALBUMS = [
+  album('stakeholders-meet', 'State Level Stakeholders Meeting', [section('State Level Stakeholders Meeting', 'on Natural Farming', 'stakeholders-meet', 10)], ['2026'], 'center 75%', 'center 40%'),
   album('freshers', 'Freshers', [section('Fresher’s Day', '2026', 'freshers', 15)], ['2026']),
   album('pongal', 'Pongal Celebration', [section('Pongal Celebration', '2026', 'pongal', 12)], ['2026']),
   album('christmas', 'Christmas Celebration', [section('Christmas Celebration', '2026', 'christmas', 9)], ['2026']),

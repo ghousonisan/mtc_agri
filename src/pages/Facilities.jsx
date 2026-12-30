@@ -32,7 +32,7 @@ export default function Facilities() {
         <div className={p.grid2}>
           {FACILITIES.map((f) => (
             <article key={f.title} className={styles.card}>
-              <img src={f.image} alt="" loading="lazy" />
+              <img src={f.image} alt={f.title} loading="lazy" />
               <div className={styles.text}>
                 <h2>{f.title}</h2>
                 <p>{f.text}</p>

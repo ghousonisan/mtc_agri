@@ -22,7 +22,7 @@ export default function Lightbox({ photos, index, onClose }) {
 
   return (
     <div className={styles.overlay} role="dialog" aria-modal="true" onClick={onClose}>
-      <img src={photos[i]} alt="" className={styles.img} onClick={(e) => e.stopPropagation()} />
+      <img src={photos[i]} alt={`Gallery photo ${i + 1} of ${photos.length}`} className={styles.img} onClick={(e) => e.stopPropagation()} />
       <button type="button" className={`${styles.nav} ${styles.prev}`} aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); go(-1) }}>‹</button>
       <button type="button" className={`${styles.nav} ${styles.next}`} aria-label="Next photo" onClick={(e) => { e.stopPropagation(); go(1) }}>›</button>
       <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>×</button>

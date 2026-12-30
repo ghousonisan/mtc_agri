@@ -64,7 +64,7 @@ export default function TourSlider({ photos, interval = 4000 }) {
             aria-label={`Show photo ${i + 1}`}
             aria-current={i === active}
           >
-            <img src={src} alt="" loading="lazy" />
+            <img src={src} alt={`Educational tour photo ${i + 1}`} loading="lazy" />
           </button>
         ))}
       </div>
